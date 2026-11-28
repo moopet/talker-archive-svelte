@@ -11518,7 +11518,17 @@
       "dataOrigins": ["amber", "news"],
       "codebase": "playground",
       "ewtooAbbr": "RDW",
+      "admins": [
+        "Dodgy",
+        "Hammerman",
+        "Nick",
+        "Sub"
+      ],
       "description": "Based on the TV program Red Dwarf",
+      "screencaps": [
+        "login/red-dwarf_1.png",
+        "login/red-dwarf_2.png"
+      ],
       "resources": [
         {
           "broken": true,
@@ -11594,6 +11604,9 @@
       "dataOrigins": ["amber", "maddhouse"],
       "codebase": "pgplus",
       "description": "Brilliant pgplus talker, based on Excalibur",
+      "screencaps": [
+        "login/excalibur.png"
+      ],
       "hosts": [
         {
           "blocked": true,
