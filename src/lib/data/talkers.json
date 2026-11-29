@@ -3404,6 +3404,31 @@
       ]
     },
     {
+      "name": "Foothills (web)",
+      "group": "foothills",
+      "codebase": "custom",
+      "notes": "It is unclear who wrote or hosts this and whether it is connected to any of the original staff.",
+      "description": "The classic internet talker, reborn for the modern web.<br>This is a throwback to the text-based social communities of the early internet — real-time chat rooms, lasting friendships, and a command line where anyone could belong.",
+      "yearOpened": 2026,
+      "resources": [
+        {
+          "type": "websitre",
+          "url": "https://foothills.chat/"
+        }
+      ],
+      "screencaps": [
+        "login/foothills-chat.png"
+      ],
+      "hosts": [
+        {
+          "hostname": "foothills.chat",
+          "secure": true,
+          "web": true,
+          "port": 443
+        }
+      ]
+    },
+    {
       "name": "Foothills",
       "location": "USA",
       "ewtooAbbr": "fh",
@@ -5546,13 +5571,15 @@
       "screencaps": [
         "login/emisle.hostango.com_443.png",
         "login/emisle.org_5000.png",
-	"maps/emerald-isle-web.map.png",
+	      "maps/emerald-isle-web.map.png",
         "maps/emerald-isle.map.png"
       ],
       "hosts": [
         {
           "hostname": "emisle.hostdango.com",
-          "port": 443 
+          "port": 443,
+          "secure": true,
+          "web": true
         },
         {
           "blocked": true,

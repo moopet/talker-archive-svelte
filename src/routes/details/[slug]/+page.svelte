@@ -1,34 +1,35 @@
 <script lang="ts">
-  import { asset } from '$app/paths';
-  import { page } from '$app/state';
-  import type { Codebase, DataOrigin, Talker } from '$lib/types';
-  import { getCodebase, getDataOrigins, getMultiWorld, getTalker } from '$lib/database';
-  import ResourceList from '$lib/components/ResourceList.svelte';
-  import TalkerStatus from '$lib/components/TalkerStatus.svelte';
-  import MultiWorld from '$lib/components/MultiWorld.svelte';
-  import Group from '$lib/components/Group.svelte';
-  import DuplicateHostList from '$lib/components/DuplicateHostList.svelte';
-  import Disclaimer from '$lib/components/Disclaimer.svelte';
+  import { asset } from "$app/paths";
+  import { page } from "$app/state";
+  import type { Resource, Talker } from "$lib/types";
+  import { getCodebase, getDataOrigins, getTalker } from "$lib/database";
+  import ResourceList from "$lib/components/ResourceList.svelte";
+  import TalkerStatus from "$lib/components/TalkerStatus.svelte";
+  import MultiWorld from "$lib/components/MultiWorld.svelte";
+  import Group from "$lib/components/Group.svelte";
+  import DuplicateHostList from "$lib/components/DuplicateHostList.svelte";
+  import Disclaimer from "$lib/components/Disclaimer.svelte";
 
   const nullTalker: Talker = {
-    name: "Talker not found"
+    name: "Talker not found",
   };
 
-  const talker: Talker = page.params.slug ? getTalker({slug: page.params.slug}) : nullTalker;
+  const talker: Talker = page.params.slug
+    ? getTalker({ slug: page.params.slug })
+    : nullTalker;
 
   const getCodebaseDescription = (codebaseName: string): string => {
     const codebase = getCodebase(codebaseName);
 
     if (!codebase) {
-      return '';
+      return "";
     }
 
     let description = "The talker is (was?) based on the codebase, ";
 
     if (codebase.description) {
       description += `"<abbr title="${codebase.description}">${codebase.name}</abbr>"`;
-    }
-    else {
+    } else {
       description += `"${codebase.name}"`;
     }
 
@@ -38,8 +39,7 @@
 
       if (family.description) {
         description += `, a <abbr title="${family.description}">${family.name}</abbr> derivative`;
-      }
-      else {
+      } else {
         description += `, a ${family.name} derivative`;
       }
     }
@@ -49,30 +49,52 @@
 
   const getCitation = (dataOriginNames: string[]): string => {
     const matches = getDataOrigins()
-      .filter(x => dataOriginNames.includes(x.shortName))
-      .map(x => x.link ? `<a href="${x.link}">${x.name}</a>` : x.name);
+      .filter((x) => dataOriginNames.includes(x.shortName))
+      .map((x) => (x.link ? `<a href="${x.link}">${x.name}</a>` : x.name));
 
     if (matches.length === 0) {
-      return '';
+      return "";
     }
 
     return `Information presented here was - at least in part - sourced from ${matches.join(", and ")}.`;
   };
 
-  const { name, admins = [], coders = [], hosts = [], screencaps = [], textcaps = [], description, aka = [], notes, codebase, ewtooAbbr, yearOpened, yearClosed, resources = [], dataOrigin, location, language }: Talker = talker;
+  const {
+    name,
+    admins = [],
+    coders = [],
+    hosts = [],
+    screencaps = [],
+    description,
+    aka = [],
+    notes,
+    ewtooAbbr,
+    yearOpened,
+    yearClosed,
+    resources = [],
+    location,
+    language,
+  }: Talker = talker;
 
-  const isSecure: boolean = hosts.some(item => item.secure && !item.blocked);
-  const wasSecure: boolean = hosts.some(item => item.secure && item.blocked);
+  const isSecure: boolean = hosts.some((item) => item.secure && !item.blocked);
+  const wasSecure: boolean = hosts.some((item) => item.secure && item.blocked);
+
+  const isWeb: boolean = hosts.some((item) => item.web && !item.blocked);
+  const wasWeb: boolean = hosts.some((item) => item.web && item.blocked);
 
   const hostResources: Array<Resource> = hosts
-    .map(item => {
+    .map((item) => {
       return {
         name: item?.port ? `${item.hostname}:${item.port}` : item.hostname,
-        type: 'host',
-        url: item?.port ? (item.port === 443 ? `https://${item.hostname}` : `telnet:${item.hostname}:${item.port}`) : `telnet:${item.hostname}`,
+        type: "host",
+        url: item?.port
+          ? item.port === 443
+            ? `https://${item.hostname}`
+            : `telnet:${item.hostname}:${item.port}`
+          : `telnet:${item.hostname}`,
         description: "",
         broken: item.blocked ?? false,
-        secure: item.secure ?? false
+        secure: item.secure ?? false,
       };
     })
     .sort((a, b) => {
@@ -87,40 +109,52 @@
       return 0;
     });
 
-  const contactResources: Array<Resource> = resources
-    .filter(resource => resource.type === 'email')
-    .map(emailResource => {
-      return {
-        alt: "",
-        name: emailResource.url,
-        type: 'contact',
-        url: `mailto:${emailResource.url}`,
-        description: ""
-      };
-  });
-
   const staffResources: Array<Resource> = [
-   ...admins.filter(item => coders.includes(item)).sort().map(item => ({ type: 'admin/coder', name: item, url: `/spods/${item.toLowerCase()}`})),
-   ...admins.filter(item => !coders.includes(item)).sort().map(item => ({ type: 'admin', name: item, url: `/spods/${item.toLowerCase()}`})),
-   ...coders.filter(item => !admins.includes(item)).sort().map(item => ({ type: 'coder', name: item, url: `/spods/${item.toLowerCase()}`})),
+    ...admins
+      .filter((item) => coders.includes(item))
+      .sort()
+      .map((item) => ({
+        type: "admin/coder",
+        name: item,
+        url: `/spods/${item.toLowerCase()}`,
+      })),
+    ...admins
+      .filter((item) => !coders.includes(item))
+      .sort()
+      .map((item) => ({
+        type: "admin",
+        name: item,
+        url: `/spods/${item.toLowerCase()}`,
+      })),
+    ...coders
+      .filter((item) => !admins.includes(item))
+      .sort()
+      .map((item) => ({
+        type: "coder",
+        name: item,
+        url: `/spods/${item.toLowerCase()}`,
+      })),
   ];
 
   const websiteResources: Array<Resource> = resources
-    .filter(resource => ['website', 'wayback'].includes(resource.type))
-    .map(websiteResource => {
+    .filter((resource) => ["website", "wayback"].includes(resource.type))
+    .map((websiteResource) => {
       return {
         alt: "",
-        name: websiteResource.type === "wayback" ? `http${websiteResource.url.split("/http")[1]}` : websiteResource.url,
-        type: 'website',
+        name:
+          websiteResource.type === "wayback"
+            ? `http${websiteResource.url.split("/http")[1]}`
+            : websiteResource.url,
+        type: "website",
         url: websiteResource.url,
         description: websiteResource.type === "wayback" ? "(archived)" : "",
-        broken: websiteResource.broken ?? false
+        broken: websiteResource.broken ?? false,
       };
-  });
+    });
 
-  const otherResources: Array<Resource> = resources
-    .filter(resource => !['website', 'wayback', 'email'].includes(resource.type));
-
+  const otherResources: Array<Resource> = resources.filter(
+    (resource) => !["website", "wayback", "email"].includes(resource.type),
+  );
 
   const getLocaleDescription = (location: string, language: string): string => {
     if (location && language) {
@@ -134,7 +168,10 @@
     return `A ${location}-based talker.`;
   };
 
-  const getDateDescription = (yearOpened: number, yearClosed: number): string => {
+  const getDateDescription = (
+    yearOpened: number | null,
+    yearClosed: number | null,
+  ): string => {
     if (yearOpened === yearClosed) {
       return `This short-lived talker opened and closed in ${yearClosed}.`;
     }
@@ -147,48 +184,59 @@
       return `The talker opened in ${yearOpened}.`;
     }
 
-    return `The talker closed in ${yearClosed}.`;
+    if (yearClosed) {
+      return `The talker closed in ${yearClosed}.`;
+    }
+
+    return "";
   };
 
   if (ewtooAbbr) {
     otherResources.push({
-        alt: "",
-        type: 'website',
-        name: "Grim's list entry",
-        url: `http://list.ewtoo.org/details.cgi?abbr=${ewtooAbbr}`,
-        description: ""
+      alt: "",
+      type: "website",
+      name: "Grim's list entry",
+      url: `http://list.ewtoo.org/details.cgi?abbr=${ewtooAbbr}`,
+      description: "",
     });
   }
 
-  const loginScreencaps: Array<string> = screencaps.filter(filename => filename.includes('login'));
-  const heroImage: string = loginScreencaps.length > 0 ? `/screencaps/${loginScreencaps[0]}` : '/placeholder.png';
+  const loginScreencaps: Array<string> = screencaps.filter((filename) =>
+    filename.includes("login"),
+  );
+  const heroImage: string =
+    loginScreencaps.length > 0
+      ? `/screencaps/${loginScreencaps[0]}`
+      : "/placeholder.png";
 
-  const imageResources: Array<Resource> = screencaps.map(filename => {
-    return {
-      alt: "",
-      name: filename,
-      type: 'image',
-      url: `/screencaps/${filename}`,
-      description: ""
-    };
-  }).filter(resource => resource.url !== heroImage);
+  const imageResources: Array<Resource> = screencaps
+    .map((filename) => {
+      return {
+        alt: "",
+        name: filename,
+        type: "image",
+        url: `/screencaps/${filename}`,
+        description: "",
+      };
+    })
+    .filter((resource) => resource.url !== heroImage);
 
   const citation = getCitation(talker?.dataOrigins ?? []);
-  const codebaseDescription = getCodebaseDescription(talker?.codebase ?? '');
+  const codebaseDescription = getCodebaseDescription(talker?.codebase ?? "");
 </script>
 
 <svelte:head>
   {#if talker}
     <title>{talker.name} - Talker Archive</title>
-    <meta property="og:title" content={talker.name}>
-    <meta property="og:image" content={asset(heroImage)}>
+    <meta property="og:title" content={talker.name} />
+    <meta property="og:image" content={asset(heroImage)} />
   {:else}
     <title>Talker not found - Talker Archive</title>
   {/if}
 </svelte:head>
 
 {#if talker}
-  <TalkerStatus talker={talker} />
+  <TalkerStatus {talker} />
 
   <section class="hero">
     <div>
@@ -199,7 +247,8 @@
       <h1>{name}</h1>
 
       <p class="description">
-        {@html description ?? "There doesn't seem to be any description here..."}
+        {@html description ??
+          "There doesn't seem to be any description here..."}
       </p>
     </div>
   </section>
@@ -227,22 +276,33 @@
 
     {#if isSecure}
       <p class="secure">🔒 This talker accepts secure connections.</p>
-    {:else}
-      {#if wasSecure}
-        <p class="secure">🔒 This talker also accepted secure connections.</p>
-      {/if}
+    {:else if wasSecure}
+      <p class="secure">🔒 This talker also accepted secure connections.</p>
     {/if}
 
-    {#if talker?.ageRestriction === '18+'}
-      <p class="adult">For at least some of its run, this talker was open to adults only.</p>
+    {#if isWeb}
+      <p class="secure">This talker has a web client available.</p>
+    {:else if wasWeb}
+      <p class="secure">This talker had a web client.</p>
     {/if}
 
-    {#if talker?.ageRestriction === '13+'}
-      <p class="adult">For at least some of its run, this talker was open to adults and children over 13 only.</p>
+    {#if talker?.ageRestriction === "18+"}
+      <p class="adult">
+        For at least some of its run, this talker was open to adults only.
+      </p>
+    {/if}
+
+    {#if talker?.ageRestriction === "13+"}
+      <p class="adult">
+        For at least some of its run, this talker was open to adults and
+        children over 13 only.
+      </p>
     {/if}
 
     {#if aka.length > 0}
-      <p class="aka">Also known as {aka.map(name => `"${name}"`).join(', ')}.</p>
+      <p class="aka">
+        Also known as {aka.map((name) => `"${name}"`).join(", ")}.
+      </p>
     {/if}
 
     {#if codebaseDescription}
@@ -265,7 +325,7 @@
       <Group {talker} shortName={talker.group} />
     {/if}
 
-    <DuplicateHostList talker={talker} />
+    <DuplicateHostList {talker} />
 
     <Disclaimer />
   </section>
@@ -282,85 +342,85 @@
 {/if}
 
 <style>
-section {
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  max-width: 100%;
-  text-align: start;
+  section {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    max-width: 100%;
+    text-align: start;
 
-  :global {
-    br {
-      margin-block-end: 0.5rem;
+    :global {
+      br {
+        margin-block-end: 0.5rem;
+      }
     }
   }
-}
 
-@media(max-width: 640px) {
-  section img {
-    max-width: 100%;
+  @media (max-width: 640px) {
+    section img {
+      max-width: 100%;
+    }
   }
-}
 
-@media(min-width: 1024px) {
-  section {
-    flex-direction: row;
+  @media (min-width: 1024px) {
+    section {
+      flex-direction: row;
+    }
   }
-}
 
-.hero {
-  padding-block-start: 0;
-  padding-block-end: 0;
-  background-color: var(--card-background-color);
-}
+  .hero {
+    padding-block-start: 0;
+    padding-block-end: 0;
+    background-color: var(--card-background-color);
+  }
 
-.information {
-  flex-direction: column;
+  .information {
+    flex-direction: column;
 
-  p {
+    p {
+      margin-block-end: 0;
+    }
+
+    .notes {
+      padding-block-end: 1rem;
+      border-inline-start-width: 0;
+      border-inline-end-width: 0;
+      border-block-start-width: 0;
+      border-block-end-width: 1px;
+      border-style: solid;
+      border-color: var(--border-color);
+    }
+
+    .disambiguation {
+      font-style: italic;
+    }
+  }
+
+  .resources {
+    gap: 2rem;
+  }
+
+  img {
+    max-width: 400px;
+  }
+
+  div:has(img) {
+    background-color: black;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  div:has(p) {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    padding-inline-start: 2rem;
+    padding-inline-end: 2rem;
+  }
+
+  h1 {
     margin-block-end: 0;
   }
-
-  .notes {
-    padding-block-end: 1rem;
-    border-inline-start-width: 0;
-    border-inline-end-width: 0;
-    border-block-start-width: 0;
-    border-block-end-width: 1px;
-    border-style: solid;
-    border-color: var(--border-color);
-  }
-
-  .disambiguation {
-    font-style: italic;
-  }
-}
-
-.resources {
-  gap: 2rem;
-}
-
-img {
-  max-width: 400px;
-}
-
-div:has(img) {
-  background-color: black;
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-}
-
-div:has(p) {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: flex-start;
-  padding-inline-start: 2rem;
-  padding-inline-end: 2rem;
-}
-
-h1 {
-  margin-block-end: 0;
-}
 </style>

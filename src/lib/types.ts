@@ -37,6 +37,8 @@ export type Host = {
   blocked?: boolean;
   hostname: string;
   port?: number;
+  secure?: boolean;
+  web?: boolean;
 };
 
 export type Talker = {
@@ -52,6 +54,7 @@ export type Talker = {
   hosts?: Host[];
   isClosed?: boolean;
   isConnectable?: boolean;
+  language?: string;
   location?: string;
   multiWorld?: string;
   name: string;
@@ -59,6 +62,8 @@ export type Talker = {
   resources?: Resource[];
   screencaps?: string[];
   textcaps?: string[];
+  yearClosed?: number;
+  yearOpened?: number;
 };
 
 export type GroupProps = {
