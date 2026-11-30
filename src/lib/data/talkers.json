@@ -1551,6 +1551,11 @@
         {
           "type": "wayback",
           "url": "https://web.archive.org/web/20110823114152/http://bandicoot.merseine.nu/~talker/"
+        },
+        {
+          "type": "connector",
+          "url": "https://brigandine-bridge.herokuapp.com/",
+          "broken": true
         }
       ],
       "hosts": [
@@ -3407,6 +3412,10 @@
       "name": "Foothills (web)",
       "group": "foothills",
       "codebase": "custom",
+      "location": "USA",
+      "coders": [
+        "eat-sleep-code"
+      ],
       "notes": "It is unclear who wrote or hosts this and whether it is connected to any of the original staff.",
       "description": "The classic internet talker, reborn for the modern web.<br>This is a throwback to the text-based social communities of the early internet — real-time chat rooms, lasting friendships, and a command line where anyone could belong.",
       "yearOpened": 2026,

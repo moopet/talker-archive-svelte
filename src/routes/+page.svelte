@@ -1,27 +1,31 @@
 <script lang="ts">
-  import type { PageProps } from './$types';
-  import { onMount } from 'svelte';
-  import slugify from 'slugify';
-  import { formatDistanceToNow } from 'date-fns';
-  import { getTalkerSlug } from '$lib/utils.ts';
-  import { getCodebase, getCodebases, getSlug, getTalkers } from '$lib/database';
-  import { getActiveTalkers, activeTalkersStore } from '$lib/stores/activeTalkers';
-  import TalkerCard from '$lib/components/TalkerCard.svelte';
+  import type { PageProps } from "./$types";
+  import { onMount } from "svelte";
+  import { formatDistanceToNow } from "date-fns";
+  import { getTalkerSlug } from "$lib/utils";
+  import {
+    getCodebase,
+    getCodebases,
+    getSlug,
+    getTalkers,
+  } from "$lib/database";
+  import { activeTalkersStore } from "$lib/stores/activeTalkers";
+  import TalkerCard from "$lib/components/TalkerCard.svelte";
 
-  const DEFAULT_VIEW_MODE = 'grid';
-  const DEFAULT_SORT_KEY = 'name';
-  const DEFAULT_SORT_DIRECTION = 'asc';
-  const DEFAULT_STATUS_FILTER = 'open';
-  const DEFAULT_SCREENCAP_FILTER = 'hide';
+  const DEFAULT_VIEW_MODE = "grid";
+  const DEFAULT_SORT_KEY = "name";
+  const DEFAULT_SORT_DIRECTION = "asc";
+  const DEFAULT_STATUS_FILTER = "open";
+  const DEFAULT_SCREENCAP_FILTER = "hide";
 
   let loading: boolean = $state(true);
-  let error: string = $state('');
+  let error: string = $state("");
   let lastCheckedDate = $state(null);
-  let codebaseFilter: string = $state('');
-  let searchFilter: string = $state('');
-  let ageFilter: string = $state('');
-  let statusFilter: string = $state('open');
-  let screencapFilter: string = $state('hide');
+  let codebaseFilter: string = $state("");
+  let searchFilter: string = $state("");
+  let ageFilter: string = $state("");
+  let statusFilter: string = $state("open");
+  let screencapFilter: string = $state("hide");
   let sortKey: string = $state(DEFAULT_SORT_KEY);
   let sortDirection: string = $state(DEFAULT_SORT_DIRECTION);
   let viewMode: string = $state(DEFAULT_VIEW_MODE);
@@ -30,11 +34,11 @@
   let activeTalkers: Talker[] = $state([]);
 
   const loadSettings = (): void => {
-    const settings = JSON.parse(window.localStorage.getItem('filters'), '{}');
+    const settings = JSON.parse(window.localStorage.getItem("filters"), "{}");
 
-    codebaseFilter = settings?.codebaseFilter ?? '';
-    searchFilter = settings?.searchFilter ?? '';
-    ageFilter = settings?.ageFilter ?? '';
+    codebaseFilter = settings?.codebaseFilter ?? "";
+    searchFilter = settings?.searchFilter ?? "";
+    ageFilter = settings?.ageFilter ?? "";
     statusFilter = settings?.statusFilter ?? DEFAULT_STATUS_FILTER;
     screencapFilter = settings?.screencapFilter ?? DEFAULT_SCREENCAP_FILTER;
     sortDirection = settings?.sortDirection ?? DEFAULT_SORT_DIRECTION;
@@ -43,63 +47,76 @@
   };
 
   const saveSettings = (): void => {
-    window.localStorage.setItem('filters', JSON.stringify({
-      codebaseFilter,
-      searchFilter,
-      ageFilter,
-      statusFilter,
-      screencapFilter,
-      viewMode,
-      sortDirection,
-      sortKey
-    }));
+    window.localStorage.setItem(
+      "filters",
+      JSON.stringify({
+        codebaseFilter,
+        searchFilter,
+        ageFilter,
+        statusFilter,
+        screencapFilter,
+        viewMode,
+        sortDirection,
+        sortKey,
+      }),
+    );
   };
 
   let filteredTalkers = $derived(
     allTalkers
-      .filter(x => !searchFilter || x.name.toLowerCase().includes(searchFilter.toLowerCase()) || (x.slug ?? '').replace('-', ' ').includes(searchFilter.toLowerCase()))
-      .filter(x => !codebaseFilter || x.codebase === codebaseFilter)
-      .filter(x => !ageFilter || x.ageRestriction === ageFilter)
-      .filter(x => !statusFilter
-        || (statusFilter === 'closed' && x.isClosed)
-        || (statusFilter === 'open' && !x.isClosed)
-        || (statusFilter === 'connectable' && x.isConnectable)
+      .filter(
+        (x) =>
+          !searchFilter ||
+          x.name.toLowerCase().includes(searchFilter.toLowerCase()) ||
+          (x.slug ?? "").replace("-", " ").includes(searchFilter.toLowerCase()),
       )
-      .filter(x => screencapFilter === 'show' || x.screencaps || viewMode === 'list')
+      .filter((x) => !codebaseFilter || x.codebase === codebaseFilter)
+      .filter((x) => !ageFilter || x.ageRestriction === ageFilter)
+      .filter(
+        (x) =>
+          !statusFilter ||
+          (statusFilter === "closed" && x.isClosed) ||
+          (statusFilter === "open" && !x.isClosed) ||
+          (statusFilter === "connectable" && x.isConnectable),
+      )
+      .filter(
+        (x) =>
+          screencapFilter === "show" || x.screencaps || viewMode === "list",
+      )
       .map((talker, i) => ({
-          ...talker,
-          __key: talker.slug ?? talker.name ?? `talker-${i}`
-        }))
+        ...talker,
+        __key: talker.slug ?? talker.name ?? `talker-${i}`,
+      })),
   );
 
   const getSortIndicator = (key: string): string => {
     if (key === sortKey) {
-      if (sortDirection == 'asc') {
-        return '↑';
+      if (sortDirection == "asc") {
+        return "↑";
       }
 
-      if (sortDirection == 'desc') {
-        return '↓';
+      if (sortDirection == "desc") {
+        return "↓";
       }
     }
 
-    return '⇵';
+    return "⇵";
   };
 
   const handleSort = (key: string, toggleDirection: boolean = true): void => {
     if (sortKey === key && toggleDirection) {
-      sortDirection = sortDirection === 'asc' ? 'desc' : 'asc';
+      sortDirection = sortDirection === "asc" ? "desc" : "asc";
     }
 
     sortKey = key;
 
     switch (key) {
-      case 'name':
+      case "name":
         allTalkers.sort((a: Talker, b: Talker): number => {
-          const aSlug: string = (a.slug ?? getSlug(a.name)).replace('_', '');
-          const bSlug: string = (b.slug ?? getSlug(b.name)).replace('_', '');
+          const aSlug: string = (a.slug ?? getSlug(a.name)).replace("_", "");
+          const bSlug: string = (b.slug ?? getSlug(b.name)).replace("_", "");
 
-          if (sortDirection === 'desc') {
+          if (sortDirection === "desc") {
             return bSlug.localeCompare(aSlug);
           }
 
@@ -107,12 +124,12 @@
         });
         break;
 
-      case 'address':
+      case "address":
         allTalkers.sort((a: Talker, b: Talker): number => {
-          const aAddress: string = a.hostname ? `${a.hostname}{a.port}` : '';
-          const bAddress: string = b.hostname ? `${b.hostname}{b.port}` : '';
+          const aAddress: string = a.hostname ? `${a.hostname}{a.port}` : "";
+          const bAddress: string = b.hostname ? `${b.hostname}{b.port}` : "";
 
-          if (sortDirection === 'desc') {
+          if (sortDirection === "desc") {
             return bAddress.localeCompare(aAddress);
           }
 
@@ -120,12 +137,12 @@
         });
         break;
 
-      case 'codebase':
+      case "codebase":
         allTalkers.sort((a: Talker, b: Talker): number => {
-          const aCodebase: string = a.codebase ?? '';
-          const bCodebase: string = b.codebase ?? '';
+          const aCodebase: string = a.codebase ?? "";
+          const bCodebase: string = b.codebase ?? "";
 
-          if (sortDirection === 'desc') {
+          if (sortDirection === "desc") {
             return bCodebase.localeCompare(aCodebase);
           }
 
@@ -133,20 +150,20 @@
         });
         break;
 
-      case 'age-restriction':
+      case "age-restriction":
         allTalkers.sort((a: Talker, b: Talker): number => {
           if (a.ageRestriction === b.ageRestriction) {
             return 0;
           }
 
-          const aAge = parseInt(a.ageRestriction ?? '0', 10) || 0;
-          const bAge = parseInt(b.ageRestriction ?? '0', 10) || 0;
+          const aAge = parseInt(a.ageRestriction ?? "0", 10) || 0;
+          const bAge = parseInt(b.ageRestriction ?? "0", 10) || 0;
 
-          if (sortDirection === 'asc' && aAge > bAge) {
+          if (sortDirection === "asc" && aAge > bAge) {
             return 1;
           }
 
-          if (sortDirection === 'desc' && aAge < bAge) {
+          if (sortDirection === "desc" && aAge < bAge) {
             return 1;
           }
 
@@ -154,17 +171,17 @@
         });
         break;
 
-      case 'multi-world':
+      case "multi-world":
         allTalkers.sort((a: Talker, b: Talker): number => {
           if (typeof a.multiWorld === typeof b.multiWorld) {
             return 0;
           }
 
-          if (sortDirection === 'asc' && typeof a.multiWorld === 'string') {
+          if (sortDirection === "asc" && typeof a.multiWorld === "string") {
             return 1;
           }
 
-          if (sortDirection === 'desc' && typeof b.multiWorld === 'string') {
+          if (sortDirection === "desc" && typeof b.multiWorld === "string") {
             return 1;
           }
 
@@ -172,17 +189,17 @@
         });
         break;
 
-      case 'status':
+      case "status":
         allTalkers.sort((a: Talker, b: Talker): number => {
           if (a.isConnectable === b.isConnectable) {
             return 0;
           }
 
-          if (sortDirection === 'asc' && a.isConnectable) {
+          if (sortDirection === "asc" && a.isConnectable) {
             return 1;
           }
 
-          if (sortDirection === 'desc' && b.isConnectable) {
+          if (sortDirection === "desc" && b.isConnectable) {
             return 1;
           }
 
@@ -202,28 +219,27 @@
       activeTalkers = activeTalkerList.talkers;
       lastCheckedDate = new Date(activeTalkerList.dateChecked);
 
-      const activeTalkerNames = activeTalkers.map(talker => talker.name);
-
       allTalkers
-        .filter(t => (t.hosts ?? []).length === 0)
-        .forEach(talker => {
+        .filter((t) => (t.hosts ?? []).length === 0)
+        .forEach((talker) => {
           talker.isClosed = true;
         });
 
       allTalkers
-        .filter(t => t.hosts)
-        .forEach(talker => {
-          const match = activeTalkers.find(activeTalker => activeTalker.name === talker.name);
+        .filter((t) => t.hosts)
+        .forEach((talker) => {
+          const match = activeTalkers.find(
+            (activeTalker) => activeTalker.name === talker.name,
+          );
 
-          talker.isClosed = talker.hosts.every(h => h?.blocked);
+          talker.isClosed = talker.hosts.every((h) => h?.blocked);
 
           if (match) {
             talker.isConnectable = true;
             talker.hostname = match.hostname;
             talker.port = match.port;
-          }
-          else if (!talker.isClosed) {
-            const firstAvailableHost = talker.hosts.find(h => !h?.blocked);
+          } else if (!talker.isClosed) {
+            const firstAvailableHost = talker.hosts.find((h) => !h?.blocked);
 
             talker.isConnectable = false;
             talker.hostname = firstAvailableHost.hostname;
@@ -231,18 +247,18 @@
           }
         });
 
-      error = '';
+      error = "";
     } catch (err) {
       error = err.message;
     }
 
     loading = false;
-  }
+  };
 
   onMount(async () => {
     loadSettings();
 
-    activeTalkersStore.subscribe(activeTalkerList => {
+    activeTalkersStore.subscribe((activeTalkerList) => {
       if (activeTalkerList) {
         highlightActiveTalkers(activeTalkerList);
       }
@@ -262,24 +278,36 @@
 
     <p>{error}</p>
     <p>
-      Sorry, it looks like the connectivity checker service is offline at the moment.<br>
+      Sorry, it looks like the connectivity checker service is offline at the
+      moment.<br />
       Come back and try again later or pester the maintainer, if you can find them.
     </p>
   {/if}
 
   {#if lastCheckedDate}
-    <h2><span class="active-count">{allTalkers.filter(x => !x.isClosed).length}</span> of <span class="total-count">{allTalkers.length}</span> talkers are <em>potentially</em> active</h2>
+    <h2>
+      <span class="active-count"
+        >{allTalkers.filter((x) => !x.isClosed).length}</span
+      >
+      of <span class="total-count">{allTalkers.length}</span> talkers are
+      <em>potentially</em> active
+    </h2>
   {/if}
 
   <fieldset class="filters">
     <div class="search">
       <label for="search-filter">Name</label>
-      <input type="text" bind:value={searchFilter} id="search-filter" onchange={saveSettings} />
+      <input
+        type="text"
+        bind:value={searchFilter}
+        id="search-filter"
+        onchange={saveSettings}
+      />
     </div>
 
     <div class="age">
       <label for="age-filter">Age restriction</label>
-      <select bind:value={ageFilter} id="age-filter" onchange={saveSettings} >
+      <select bind:value={ageFilter} id="age-filter" onchange={saveSettings}>
         <option value="">- Any -</option>
         <option value="all-age">Child-friendly</option>
         <option value="13+">13+</option>
@@ -289,7 +317,11 @@
 
     <div class="codebase">
       <label for="codebase-filter">Codebase</label>
-      <select bind:value={codebaseFilter} id="codebase-filter" onchange={saveSettings} >
+      <select
+        bind:value={codebaseFilter}
+        id="codebase-filter"
+        onchange={saveSettings}
+      >
         <option value="">- Any -</option>
         {#each getCodebases() as codebase}
           <option value={codebase.shortName}>{codebase.name}</option>
@@ -299,7 +331,11 @@
 
     <div class="status">
       <label for="status-filter">Status</label>
-      <select bind:value={statusFilter} id="status-filter" onchange={saveSettings} >
+      <select
+        bind:value={statusFilter}
+        id="status-filter"
+        onchange={saveSettings}
+      >
         <option value="">- Any -</option>
         <option value="closed">Closed</option>
         <option value="open">Potentially open</option>
@@ -311,7 +347,12 @@
   <fieldset>
     <div class="screencaps">
       <label for="screencap-filter">Pictures</label>
-      <select bind:value={screencapFilter} id="screencap-filter" onchange={(e) => handleSort(sortKey, false)} disabled={viewMode === 'list'}>
+      <select
+        bind:value={screencapFilter}
+        id="screencap-filter"
+        onchange={(e) => handleSort(sortKey, false)}
+        disabled={viewMode === "list"}
+      >
         <option value="hide">Hide talkers without pictures</option>
         <option value="show">Show talkers without pictures</option>
       </select>
@@ -319,19 +360,32 @@
 
     <div class="sort-key">
       <label for="sort-key">Sort by</label>
-      <select bind:value={sortKey} id="sort-key" onchange={(e) => handleSort(e.target.value, false)}>
+      <select
+        bind:value={sortKey}
+        id="sort-key"
+        onchange={(e) => handleSort(e.target.value, false)}
+      >
         <option value="name">Name</option>
-        <option value="address" disabled={viewMode === 'grid'}>Address</option>
-        <option value="age-restriction" disabled={viewMode === 'grid'}>Age restriction</option>
-        <option value="codebase" disabled={viewMode === 'grid'}>Codebase</option>
-        <option value="multi-world" disabled={viewMode === 'grid'}>Multi-world</option>
+        <option value="address" disabled={viewMode === "grid"}>Address</option>
+        <option value="age-restriction" disabled={viewMode === "grid"}
+          >Age restriction</option
+        >
+        <option value="codebase" disabled={viewMode === "grid"}>Codebase</option
+        >
+        <option value="multi-world" disabled={viewMode === "grid"}
+          >Multi-world</option
+        >
         <option value="status">Status</option>
       </select>
     </div>
 
     <div class="sort-direction">
       <label for="sort-direction">Order</label>
-      <select bind:value={sortDirection} id="sort-direction" onchange={() => handleSort(sortKey, false)}>
+      <select
+        bind:value={sortDirection}
+        id="sort-direction"
+        onchange={() => handleSort(sortKey, false)}
+      >
         <option value="asc">Ascending</option>
         <option value="desc">Descending</option>
       </select>
@@ -339,7 +393,11 @@
 
     <div class="view-mode">
       <label for="view-mode">View as</label>
-      <select bind:value={viewMode} id="view-mode" onchange={() => handleSort(sortKey, false)} >
+      <select
+        bind:value={viewMode}
+        id="view-mode"
+        onchange={() => handleSort(sortKey, false)}
+      >
         <option value="grid">Grid</option>
         <option value="list">List</option>
       </select>
@@ -347,17 +405,20 @@
   </fieldset>
 
   <p>
-    Showing <strong>{filteredTalkers.length}</strong> {filteredTalkers.length === 1 ? 'result' : 'results'}.
+    Showing <strong>{filteredTalkers.length}</strong>
+    {filteredTalkers.length === 1 ? "result" : "results"}.
 
     {#if lastCheckedDate}
       <span class="breakpoint">
-        Last connectivity check: {formatDistanceToNow(lastCheckedDate, { addSuffix: true })}.
+        Last connectivity check: {formatDistanceToNow(lastCheckedDate, {
+          addSuffix: true,
+        })}.
       </span>
     {/if}
   </p>
 
   {#if filteredTalkers.length > 0}
-    {#if viewMode === 'grid'}
+    {#if viewMode === "grid"}
       <ol>
         {#each filteredTalkers as talker (talker.id)}
           <li><TalkerCard {talker} /></li>
@@ -367,34 +428,41 @@
       <table>
         <thead>
           <tr>
-            <th class="name" onclick={() => handleSort('name')}>
+            <th class="name" onclick={() => handleSort("name")}>
               Name
-              <span class="sort-direction">{getSortIndicator('name')}</span>
+              <span class="sort-direction">{getSortIndicator("name")}</span>
             </th>
 
-            <th class="address" onclick={() => handleSort('address')}>
+            <th class="address" onclick={() => handleSort("address")}>
               Address
-              <span class="sort-direction">{getSortIndicator('address')}</span>
+              <span class="sort-direction">{getSortIndicator("address")}</span>
             </th>
 
-            <th class="codebase" onclick={() => handleSort('codebase')}>
+            <th class="codebase" onclick={() => handleSort("codebase")}>
               Codebase
-              <span class="sort-direction">{getSortIndicator('codebase')}</span>
+              <span class="sort-direction">{getSortIndicator("codebase")}</span>
             </th>
 
-            <th class="age-restriction" onclick={() => handleSort('age-restriction')}>
+            <th
+              class="age-restriction"
+              onclick={() => handleSort("age-restriction")}
+            >
               Ages
-              <span class="sort-direction">{getSortIndicator('age-restriction')}</span>
+              <span class="sort-direction"
+                >{getSortIndicator("age-restriction")}</span
+              >
             </th>
 
-            <th class="multi-world" onclick={() => handleSort('multi-world')}>
+            <th class="multi-world" onclick={() => handleSort("multi-world")}>
               Multi-world?
-              <span class="sort-direction">{getSortIndicator('multi-world')}</span>
+              <span class="sort-direction"
+                >{getSortIndicator("multi-world")}</span
+              >
             </th>
 
-            <th class="status" onclick={() => handleSort('status')}>
+            <th class="status" onclick={() => handleSort("status")}>
               Status
-              <span class="sort-direction">{getSortIndicator('status')}</span>
+              <span class="sort-direction">{getSortIndicator("status")}</span>
             </th>
           </tr>
         </thead>
@@ -402,40 +470,51 @@
         <tbody>
           {#each filteredTalkers as talker (talker.id)}
             <tr>
-              <td class="name"><a href={`/details/${getTalkerSlug(talker)}`}>{talker.name}</a></td>
+              <td class="name"
+                ><a href={`/details/${getTalkerSlug(talker)}`}>{talker.name}</a
+                ></td
+              >
 
               <td class="address">
                 {#if talker.hostname}
-                  <a href="telnet://{talker.hostname}:{talker.port}">{talker.hostname}:{talker.port}</a>
+                  <a href="telnet://{talker.hostname}:{talker.port}"
+                    >{talker.hostname}:{talker.port}</a
+                  >
                 {:else}
                   <span>n/a</span>
                 {/if}
               </td>
 
-              <td class={talker.codebase ? 'codebase' : 'codebase unknown'}>
-                {talker.codebase ? (getCodebase(talker.codebase)?.name ?? talker.codebase) : 'Unknown'}
+              <td class={talker.codebase ? "codebase" : "codebase unknown"}>
+                {talker.codebase
+                  ? (getCodebase(talker.codebase)?.name ?? talker.codebase)
+                  : "Unknown"}
               </td>
 
-              <td class={talker.ageRestriction ? 'age-restriction' : 'age-restriction unknown'}>
-                {talker.ageRestriction ?? 'Any'}
+              <td
+                class={talker.ageRestriction
+                  ? "age-restriction"
+                  : "age-restriction unknown"}
+              >
+                {talker.ageRestriction ?? "Any"}
               </td>
 
-              <td class={talker.multiWorld ? 'multi-world' : 'multi-world unknown'}>
-                {talker.multiWorld ? 'Yes' : 'No'}
+              <td
+                class={talker.multiWorld
+                  ? "multi-world"
+                  : "multi-world unknown"}
+              >
+                {talker.multiWorld ? "Yes" : "No"}
               </td>
 
               {#if loading}
                 <td class="status status-loading">...</td>
+              {:else if talker.isConnectable}
+                <td class="status status-up">UP</td>
+              {:else if talker.isClosed}
+                <td class="status status-closed">CLOSED</td>
               {:else}
-                {#if talker.isConnectable}
-                  <td class="status status-up">UP</td>
-                {:else}
-                  {#if talker.isClosed}
-                    <td class="status status-closed">CLOSED</td>
-                  {:else}
-                    <td class="status status-down">DOWN</td>
-                  {/if}
-                {/if}
+                <td class="status status-down">DOWN</td>
               {/if}
             </tr>
           {/each}
@@ -537,13 +616,13 @@
     margin-block-end: 0.25rem;
 
     &:after {
-      content: ':';
+      content: ":";
     }
   }
 
   select,
   option,
-  input[type=text] {
+  input[type="text"] {
     width: 14rem;
   }
 
@@ -555,7 +634,8 @@
     display: block;
   }
 
-  th, td {
+  th,
+  td {
     vertical-align: top;
 
     &.address {
@@ -605,14 +685,14 @@
 
     select,
     option,
-    input[type=text] {
+    input[type="text"] {
       width: 100%;
     }
-
   }
 
   @media (min-width: 600px) {
-    th, td {
+    th,
+    td {
       &.address {
         display: table-cell;
       }
@@ -620,7 +700,8 @@
   }
 
   @media (min-width: 770px) {
-    th, td {
+    th,
+    td {
       &.codebase {
         display: table-cell;
       }
@@ -628,7 +709,8 @@
   }
 
   @media (min-width: 880px) {
-    th, td {
+    th,
+    td {
       &.age-restriction {
         display: table-cell;
       }
@@ -636,7 +718,8 @@
   }
 
   @media (min-width: 950px) {
-    th, td {
+    th,
+    td {
       &.multi-world {
         display: table-cell;
       }
@@ -651,7 +734,7 @@
     gap: 1rem;
   }
 
-  @media(min-width: 1100px) {
+  @media (min-width: 1100px) {
     ol {
       justify-content: space-between;
     }
@@ -661,7 +744,7 @@
     list-style-type: none;
     margin-block-end: 1rem;
   }
-  
+
   .screencaps {
     transition: opacity 0.3s;
 

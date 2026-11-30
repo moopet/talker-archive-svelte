@@ -33,7 +33,7 @@ export function getTalkerSlug(talker: Talker): string {
     return talker.slug;
   }
 
-  return slugify(talker.name, { lower: true }).replace(/^the-/, '').replace(/[^a-z0-9-]/, '');
+  return slugify(talker.name.replace(/^A /, ''), { lower: true }).replace(/^the-/, '').replaceAll(/[^a-z0-9-]/g, '');
 }
 
 export function getMultiWorld(shortName: string): MultiWorld {
@@ -77,7 +77,7 @@ export function findTalkerBySlug(slug: string): Talker {
   const talker: Talker = talkers.find(talker => {
     const talkerSlug = slugify(talker.name, {lower: true});
 
-    return [talkerSlug, talkerSlug.replace(/^the-/, '').replace(/'/, '')].includes(slug);
+    return [talkerSlug, talkerSlug.replace(/^the-/, '').replaceAll(/'/g, '')].includes(slug);
   });
 
   return talker;
