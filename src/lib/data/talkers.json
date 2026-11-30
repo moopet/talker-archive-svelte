@@ -3164,6 +3164,11 @@
           "broken": true,
           "type": "website",
           "url": "http://www.revivaltalker.com"
+        },
+        {
+          "broken": true,
+          "type": "website",
+          "url": "https://revival.rngwebservices.com"
         }
       ],
       "screencaps": [
