@@ -61,7 +61,9 @@ export type Talker = {
   notes?: string;
   resources?: Resource[];
   screencaps?: string[];
+  slug?: string;
   textcaps?: string[];
+  updatedAt?: string;
   yearClosed?: number;
   yearOpened?: number;
 };
@@ -76,6 +78,10 @@ export type MultiWorldProps = {
 
 export type TalkerCardProps = {
   talkers: Talker;
+};
+
+export type LatestUpdatedTalkersProps = {
+  limit?: number;
 };
 
 export type TalkerListProps = {

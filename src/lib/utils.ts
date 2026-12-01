@@ -1,5 +1,6 @@
 import slugify from 'slugify';
 import { multiWorlds, talkers } from '$lib/data/talkers.json';
+import type { ActiveTalkerList, MultiWorld, Talker } from '$lib/types';
 import { get } from 'svelte/store';
 import { activeTalkersStore } from '$lib/stores/activeTalkers';
 
@@ -28,7 +29,7 @@ export async function getTalkerStatus(talker: Talker): Promise<string> {
   return await isTalkerActive(talker) ? 'active' : 'unknown';
 }
 
-export function getTalkerSlug(talker: Talker): string {
+export function getTalkerSlug(talker: Pick<Talker, 'name' | 'slug'>): string {
   if (talker?.slug) {
     return talker.slug;
   }
