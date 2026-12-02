@@ -3422,7 +3422,6 @@
       "name": "Foothills (web)",
       "updatedAt": "2026-11-30",
       "group": "foothills",
-      "codebase": "custom",
       "location": "USA",
       "coders": [
         "eat-sleep-code"
@@ -5488,7 +5487,6 @@
         "Alpha 4",
         "MBA4"
       ],
-      "codebase": "custom",
       "admins": [
         "Sidewinder",
         "Fruvous",
@@ -8199,7 +8197,6 @@
         "Dave"
       ],
       "dataOrigins": ["greatbiglist"],
-      "codebase": "custom",
       "resources": [
         {
           "broken": true,
