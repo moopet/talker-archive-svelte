@@ -3,6 +3,7 @@
   import { page } from "$app/state";
   import type { Resource, Talker } from "$lib/types";
   import { getCodebase, getDataOrigins, getTalker } from "$lib/database";
+  import { isUpdated } from "$lib/utils";
   import ResourceList from "$lib/components/ResourceList.svelte";
   import TalkerStatus from "$lib/components/TalkerStatus.svelte";
   import MultiWorld from "$lib/components/MultiWorld.svelte";
@@ -246,6 +247,10 @@
     <div>
       <h1>{name}</h1>
 
+      {#if isUpdated(talker)}
+        <p class="updated">Recently updated</p>
+      {/if}
+
       <p class="description">
         {@html description ??
           "There doesn't seem to be any description here..."}
@@ -422,5 +427,17 @@
 
   h1 {
     margin-block-end: 0;
+  }
+
+  .updated {
+    display: inline-block;
+    width: fit-content;
+    margin-block-start: 0.5rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
+    background-color: var(--color-accent);
+    color: var(--color-dark);
+    font-size: 0.85rem;
+    font-weight: bold;
   }
 </style>

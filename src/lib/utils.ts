@@ -1,8 +1,27 @@
 import slugify from 'slugify';
+import { differenceInCalendarDays } from 'date-fns';
 import { multiWorlds, talkers } from '$lib/data/talkers.json';
 import type { ActiveTalkerList, MultiWorld, Talker } from '$lib/types';
 import { get } from 'svelte/store';
 import { activeTalkersStore } from '$lib/stores/activeTalkers';
+
+const UPDATED_WINDOW_DAYS = 90;
+
+export function isUpdated(talker: Talker): talker is Talker & { updatedAt: string } {
+  if (!talker.updatedAt) {
+    return false;
+  }
+
+  const updatedAt = new Date(`${talker.updatedAt}T00:00:00`);
+
+  if (Number.isNaN(updatedAt.getTime())) {
+    return false;
+  }
+
+  const daysSinceUpdate = differenceInCalendarDays(new Date(), updatedAt);
+
+  return daysSinceUpdate >= 0 && daysSinceUpdate <= UPDATED_WINDOW_DAYS;
+}
 
 export function getNounArticle(noun: string): string {
   const initial = noun.toLowerCase()[0];

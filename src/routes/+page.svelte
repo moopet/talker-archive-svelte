@@ -1,5 +1,4 @@
 <script lang="ts">
-  import type { PageProps } from "./$types";
   import { onMount } from "svelte";
   import { formatDistanceToNow } from "date-fns";
   import { getTalkerSlug } from "$lib/utils";
@@ -20,7 +19,7 @@
 
   let loading: boolean = $state(true);
   let error: string = $state("");
-  let lastCheckedDate = $state(null);
+  let lastCheckedDate: Date | null = $state(null);
   let codebaseFilter: string = $state("");
   let searchFilter: string = $state("");
   let ageFilter: string = $state("");
@@ -121,6 +120,19 @@
           }
 
           return aSlug.localeCompare(bSlug);
+        });
+        break;
+
+      case "updated":
+        allTalkers.sort((a: Talker, b: Talker): number => {
+          const aUpdatedAt: string = a.updatedAt ?? "";
+          const bUpdatedAt: string = b.updatedAt ?? "";
+
+          if (sortDirection === "desc") {
+            return bUpdatedAt.localeCompare(aUpdatedAt);
+          }
+
+          return aUpdatedAt.localeCompare(bUpdatedAt);
         });
         break;
 
@@ -366,6 +378,7 @@
         onchange={(e) => handleSort(e.target.value, false)}
       >
         <option value="name">Name</option>
+        <option value="updated">Last updated</option>
         <option value="address" disabled={viewMode === "grid"}>Address</option>
         <option value="age-restriction" disabled={viewMode === "grid"}
           >Age restriction</option
@@ -460,6 +473,11 @@
               >
             </th>
 
+            <th class="updated" onclick={() => handleSort("updated")}>
+              Updated
+              <span class="sort-direction">{getSortIndicator("updated")}</span>
+            </th>
+
             <th class="status" onclick={() => handleSort("status")}>
               Status
               <span class="sort-direction">{getSortIndicator("status")}</span>
@@ -506,6 +524,8 @@
               >
                 {talker.multiWorld ? "Yes" : "No"}
               </td>
+
+              <td class="updated">{talker.updatedAt}</td>
 
               {#if loading}
                 <td class="status status-loading">...</td>
