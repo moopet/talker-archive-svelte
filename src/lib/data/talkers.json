@@ -4645,6 +4645,13 @@
       "description": "Gorean role play fantasy realm.",
       "ageRestriction": "18+",
       "codebase": "amnuts",
+      "updatedAt": "2026-12-05",
+      "screencaps": [
+        "login/tangent.dune.net_3333.png"
+      ],
+      "textcaps": [
+        "login/tangent.dune.net_3333.txt"
+      ],
       "hosts": [
         {
           "blocked": true,
@@ -4733,6 +4740,7 @@
       "name": "Eire",
       "dataOrigins": ["spodlist"],
       "codebase": "pgplus",
+      "updatedAt": "2026-12-05",
       "admins": [
         "ShadowDream",
         "Remy"
@@ -4827,6 +4835,7 @@
     {
       "name": "Dark Sins",
       "dataOrigins": ["spodlist"],
+      "updatedAt": "2026-12-05",
       "screencaps": [
         "login/tdf.ca_8888.png"
       ],
@@ -5270,6 +5279,7 @@
       "name": "Temple 2K",
       "disambiguation": "Not to be confused with <a href=\"/details/temple\" data-sveltekit-reload>Temple</a>.",
       "location": "UK",
+      "updatedAt": "2026-12-05",
       "dataOrigins": ["spodlist"],
       "screencaps": [
         "login/temple2k.org_2222.png"
@@ -6204,6 +6214,7 @@
     {
       "name": "Underworld",
       "codebase": "pgplus",
+      "updatedAt": "2026-12-05",
       "resources": [
         {
           "type": "wayback",
@@ -6214,6 +6225,12 @@
           "type": "website",
           "url": "http://www.demon.co.uk/underworld/"
         }
+      ],
+      "textcaps": [
+        "login/underworld.jilted.com_2011.txt"
+      ],
+      "screencaps": [
+        "login/underworld.jilted.com_2011.png"
       ],
       "hosts": [
         {
@@ -6414,8 +6431,10 @@
     {
       "name": "Universe",
       "description": "Theme: Our Universe!<br>The Big Bang marks the instant at which the universe began, when space and time came into existence and all the matter in the cosmos started to expand.",
+      "updatedAt": "2026-12-05",
       "screencaps": [
-        "login/universe.tirsek.com_2631.png"
+        "login/universe.tirsek.com_2631.png",
+        "login/universe.tirsek.com_2631_2.png"
       ],
       "admins": [
         "Emmie",
@@ -6489,14 +6508,15 @@
     {
       "name": "Valdemar",
       "ageRestriction": "all-age",
+      "updatedAt": "2026-11-28",
       "description": "Welcome to Valdemar, a Fantasy Fiction talker for everyone! Faster and more flexible than web-chats, ideal for all ages and free.",
       "notes": "<h2>Valdemar's History...</h2>Valdemar came to life on the evening of Monday 15th September, 1997. We use PG+ code, which we feel is the most powerful and interesting code base in the talker community at this time. We started on a server run by talker.com, but as they grew in popularity the server became slower and slower. As a result, the Valdemar administrators built a server of their own. Finding it impossible to get the server sited at a sensible price, we donated the server to ewtoo.org in order that it may benefit the whole EW-Too talker community.<br><h2>What can people do on Valdemar?</h2>People do many different things. Most people come to talk with friends using something a lot quicker than the slow and clumsy web-chat services which have proliferated recently. Talkers are much quicker than web-chat, and offer far more facilities for you to express yourself. You can think, sing, emote, or use rooms for private conversations. Every resident has a list which allows them to choose friends, invite them into their room, or ignore those people who just can't help getting on your nerves!<br>Whatever it is you're looking for, the wide range of people on Valdemar mean you're sure to find someone who shares your interest or passion.",
       "yearOpened": 1997,
       "dataOrigins": ["galaxy", "homepage"],
       "admins": [
-        "Dex",
-        "Ath",
-        "Mori",
+        "Dexter",
+        "Athlone",
+        "Morianna",
         "Red"
       ],
       "ewtooAbbr": "Val",
