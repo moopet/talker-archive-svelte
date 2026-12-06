@@ -35,7 +35,13 @@ const isValidIPv4 = (address: string): boolean => {
   const ipv4Regex = /^(?:(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)\.){3}(?:25[0-5]|2[0-4][0-9]|[01]?[0-9][0-9]?)$/;
 
   return ipv4Regex.test(address);
-}
+};
+
+const findTalkerFromHost = (host: PotentialHost): Talker => {
+  const allTalkers = talkersData.talkers as Talker[];
+  
+  return allTalkers.find(talker => talker.name === host.name);
+};
 
 const getAllPotentialHosts = (): PotentialHost[] => {
   const allTalkers = talkersData.talkers as Talker[];
@@ -57,6 +63,23 @@ const getAllPotentialHosts = (): PotentialHost[] => {
       * if it doesn't have a hostname, it's lost to time.
       */
     .filter(host => !isValidIPv4(host!.hostname));
+};
+
+const addMetadata = (hostResults: DataObject): DataObject => {
+  return hostResults.map(hostResult => {
+    const talker: Talker =  findTalkerFromHost(hostResult);
+
+    if (!talker) {
+      return hostResult;
+    }
+
+    return {
+      ...hostResult,
+      codebase: talker.codebase,
+      detailsUpdated: talker.updatedAt,
+      description: talker.description
+    }
+  });
 };
 
 const checkConnection = async ({ name, hostname, port }: PotentialHost) => {
@@ -142,9 +165,11 @@ async function cron() {
       checkConnection
     );
 
+    const connectableTalkers = results.filter(result => result.isConnectable);
+
     await writeJsonToFile({
       dateChecked: new Date().toISOString(),
-      talkers: results.filter(result => result.isConnectable)
+      talkers: addMetadata(connectableTalkers)
     }, "status.json");
 
     clearTimeout(overallTimeout);
