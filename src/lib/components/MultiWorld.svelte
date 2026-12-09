@@ -1,12 +1,13 @@
 <script lang="ts">
-  import { getTalkerSlug } from '$lib/database';
-  import { getMultiWorld, getTalkers } from '$lib/database';
+  import { getTalkerDetailsPermalink } from "$lib/database";
+  import { getMultiWorld, getTalkers } from "$lib/database";
 
   let { shortName }: { shortName: string } = $props();
   const multiWorld = getMultiWorld(shortName);
 
-  const talkers = getTalkers({ multiWorld: shortName })
-    .sort((a: any, b: any) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')));
+  const talkers = getTalkers({ multiWorld: shortName }).sort((a: any, b: any) =>
+    a.name.replace(/^the /i, "").localeCompare(b.name.replace(/^the /i, "")),
+  );
 </script>
 
 <section>
@@ -22,13 +23,12 @@
         (<a href={multiWorld.url}>read more&hellip;</a>)
       {/if}
     </p>
-  {:else}
-    {#if multiWorld?.url}
-      <p>
-        This talker is part of a "multiple-worlds" group.
-        (<a href={multiWorld.url}>read more&hellip;</a>)
-      </p>
-    {/if}
+  {:else if multiWorld?.url}
+    <p>
+      This talker is part of a "multiple-worlds" group. (<a
+        href={multiWorld.url}>read more&hellip;</a
+      >)
+    </p>
   {/if}
 
   <h3>Talkers in the "{multiWorld?.name}" multi-world group</h3>
@@ -43,7 +43,11 @@
     <tbody>
       {#each talkers as t}
         <tr>
-          <td><a data-sveltekit-reload href={`/details/${getTalkerSlug(t)}`}>{t.name}</a></td>
+          <td
+            ><a data-sveltekit-reload href={getTalkerDetailsPermalink(t)}
+              >{t.name}</a
+            ></td
+          >
         </tr>
       {/each}
     </tbody>

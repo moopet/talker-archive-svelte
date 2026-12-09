@@ -1,3 +1,4 @@
+import { page } from '$app/state';
 import slugify from 'slugify';
 import { differenceInCalendarDays } from 'date-fns';
 import { get } from 'svelte/store';
@@ -21,6 +22,14 @@ export function isRecentlyUpdated(talker: Talker): talker is Talker & { updatedA
 	const daysSinceUpdate = differenceInCalendarDays(new Date(), updatedAt);
 
 	return daysSinceUpdate >= 0 && daysSinceUpdate <= RECENTLY_UPDATED_WINDOW_DAYS;
+}
+
+export function getTalkerDetailsPermalink(talker: Talker): string {
+	return new URL(`/details/${getTalkerSlug(talker)}`, page.url.origin).href; 
+}
+
+export function getTalkerApiUrl(talker: Talker): string {
+	return new URL(`/api/${getTalkerSlug(talker)}`, page.url.origin).href; 
 }
 
 /*

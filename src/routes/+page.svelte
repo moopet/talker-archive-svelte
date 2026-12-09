@@ -4,6 +4,7 @@
   import {
     getCodebase,
     getCodebases,
+    getTalkerDetailsPermalink,
     getTalkerSlug,
     getTalkers,
   } from "$lib/database";
@@ -496,7 +497,7 @@
           {#each filteredTalkers as talker (talker.id)}
             <tr>
               <td class="name"
-                ><a href={`/details/${getTalkerSlug(talker)}`}>{talker.name}</a
+                ><a href={getTalkerDetailsPermalink(talker)}>{talker.name}</a
                 ></td
               >
 

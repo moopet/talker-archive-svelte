@@ -1,15 +1,17 @@
 <script lang="ts">
-  import { getTalkerSlug } from '$lib/database';
-  import { getGroup, getTalkers } from '$lib/database';
+  import { getTalkerDetailsPermalink } from "$lib/database";
+  import { getGroup, getTalkers } from "$lib/database";
 
   let { talker, shortName }: { talker: any; shortName: string } = $props();
   const nullGroup: any = { shortName };
 
-  const group = (getGroup(shortName) ?? nullGroup);
+  const group = getGroup(shortName) ?? nullGroup;
 
   const talkers = getTalkers({ group: shortName })
     .filter((t: any) => t.name !== talker.name)
-    .sort((a: any, b: any) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')));
+    .sort((a: any, b: any) =>
+      a.name.replace(/^the /i, "").localeCompare(b.name.replace(/^the /i, "")),
+    );
 </script>
 
 <section>
@@ -44,7 +46,11 @@
     <tbody>
       {#each talkers as t}
         <tr>
-          <td><a data-sveltekit-reload href={`/details/${getTalkerSlug(t)}`}>{t.name}</a></td>
+          <td
+            ><a data-sveltekit-reload href={getTalkerDetailsPermalink(t)}
+              >{t.name}</a
+            ></td
+          >
         </tr>
       {/each}
     </tbody>

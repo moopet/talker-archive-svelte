@@ -1,7 +1,7 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import {
-    getTalkerSlug,
+    getTalkerDetailsPermalink,
     isTalkerActive,
     isRecentlyUpdated,
   } from "$lib/database";
@@ -9,7 +9,6 @@
 
   let { talker }: { talker: any } = $props();
 
-  const href = `/details/${getTalkerSlug(talker)}`;
   const defaultImage = "/placeholder.png";
   const src =
     (talker?.screencaps?.length ?? 0 > 0)
@@ -31,7 +30,11 @@
   });
 </script>
 
-<a {href} class:active={isActive} class:updated={isRecentlyUpdated(talker)}>
+<a
+  href={getTalkerDetailsPermalink(talker)}
+  class:active={isActive}
+  class:updated={isRecentlyUpdated(talker)}
+>
   <img {src} alt="" />
   <span>{talker.name}</span>
 </a>
