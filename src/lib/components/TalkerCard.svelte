@@ -1,10 +1,13 @@
 <script lang="ts">
   import { onMount } from "svelte";
-  import type { TalkerCardProps } from "$lib/types";
-  import { getTalkerSlug, isTalkerActive, isUpdated } from "$lib/utils.ts";
+  import {
+    getTalkerSlug,
+    isTalkerActive,
+    isRecentlyUpdated,
+  } from "$lib/database";
   import { activeTalkersStore } from "$lib/stores/activeTalkers";
 
-  let { talker }: TalkerCardProps = $props();
+  let { talker }: { talker: any } = $props();
 
   const href = `/details/${getTalkerSlug(talker)}`;
   const defaultImage = "/placeholder.png";
@@ -22,13 +25,13 @@
   onMount(() => {
     checkActive();
 
-    activeTalkersStore.subscribe((activeTalkerList) => {
+    activeTalkersStore.subscribe(() => {
       checkActive();
     });
   });
 </script>
 
-<a {href} class:active={isActive} class:updated={isUpdated(talker)}>
+<a {href} class:active={isActive} class:updated={isRecentlyUpdated(talker)}>
   <img {src} alt="" />
   <span>{talker.name}</span>
 </a>

@@ -4,6 +4,6 @@ import type { ActiveTalkerList } from '$lib/types';
 
 export const activeTalkersStore = writable<ActiveTalkerList | null>(null);
 
-export function getActiveTalkers(): ActiveTalkerList | null {
-  return get(activeTalkersStore);
+export function getActiveTalkersSnapshot(): ActiveTalkerList | null {
+	return get(activeTalkersStore);
 }

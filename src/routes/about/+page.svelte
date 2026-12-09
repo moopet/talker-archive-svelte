@@ -47,6 +47,11 @@
       >/api/active-talkers</a
     >. This may or may not be particularly up-to-date.
   </p>
+  <p>
+    You can also fetch a single talker (archive metadata plus live connection status)
+    at <code>/api/&lt;slug&gt;</code>, for example
+    <a href="https://talkers.moopet.net/api/resort">/api/resort</a>.
+  </p>
 
   <p>
     If you want the raw data for all the talkers, look in the <a

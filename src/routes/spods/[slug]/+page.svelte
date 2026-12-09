@@ -1,22 +1,21 @@
 <script lang="ts">
   import { page } from '$app/state';
-  import { findTalkersBySpod, getTalkerSlug } from '$lib/utils';
+  import { getTalkerSlug } from '$lib/database';
+  import { getTalkers } from '$lib/database';
 
   const spodName: string = page.params?.slug ?? "";
-  const talkers: Talker[] = findTalkersBySpod(spodName)
-    .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')))
-    .map(item => {
-      const coders = (item?.coders ?? []).map(x => x.toLowerCase())
-      const admins = (item?.admins ?? []).map(x => x.toLowerCase());
+  const talkers: any[] = getTalkers({ spod: spodName })
+    .sort((a: any, b: any) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')))
+    .map((item: any) => {
+      const coders = (item?.coders ?? []).map((x: string) => x.toLowerCase());
+      const admins = (item?.admins ?? []).map((x: string) => x.toLowerCase());
       const lowerName = spodName.toLowerCase();
 
       if (admins.includes(lowerName) && coders.includes(lowerName)) {
         item.role = 'admin/coder';
-      }
-      else if (admins.includes(lowerName)) {
+      } else if (admins.includes(lowerName)) {
         item.role = 'admin';
-      }
-      else {
+      } else {
         item.role = 'coder';
       }
 

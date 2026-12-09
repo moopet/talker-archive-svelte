@@ -1,95 +1,234 @@
 import slugify from 'slugify';
+import { differenceInCalendarDays } from 'date-fns';
+import { get } from 'svelte/store';
 import { codebases, dataOrigins, groups, multiWorlds, resources, talkers } from '$lib/data/talkers.json';
+import { getActiveTalkersSnapshot } from '$lib/stores/activeTalkers';
+import type { Talker } from '$lib/types';
 
-export function getSlug(text: string): string {
-  return slugify(text.replace(/^A /, ''), { lower: true }).replace(/^the-/, '').replaceAll(/[^a-z0-9-]/g, '');
+const RECENTLY_UPDATED_WINDOW_DAYS = 90;
+
+export function isRecentlyUpdated(talker: Talker): talker is Talker & { updatedAt: string } {
+	if (!talker.updatedAt) {
+		return false;
+	}
+
+	const updatedAt = new Date(`${talker.updatedAt}T00:00:00`);
+
+	if (Number.isNaN(updatedAt.getTime())) {
+		return false;
+	}
+
+	const daysSinceUpdate = differenceInCalendarDays(new Date(), updatedAt);
+
+	return daysSinceUpdate >= 0 && daysSinceUpdate <= RECENTLY_UPDATED_WINDOW_DAYS;
 }
 
-export function getTalker(params): Talker {
-  const slug = params.slug ?? getSlug(params.name);
+/*
+ * Get the grammatically-correct article for a noun.
+ * This is probably no longer used (was for codebase names) and should
+ * either be removed or actually used!
+ */
+export function getArticleForNoun(noun: string): string {
+	const vowelish = 'aeiouy';
+	const initial = noun.toLowerCase()[0];
 
-  return talkers.find(talker => (talker.slug ?? getSlug(talker.name)) === slug);
+	return vowelish.includes(initial) ? 'an' : 'a';
 }
 
-export function getTalkers(params = {}): Talker[] {
-  const order: string = (params.order ?? 'asc').toLowerCase();
-  let results: Talker[] = [...talkers];
+/*
+ * Check whether a talker was connectable at the last poll.
+ */
+export async function isTalkerActive(talker: Talker): Promise<boolean> {
+	const activeTalkers = getActiveTalkersSnapshot();
 
-  results = results.map((talker, index) => {
-    return {...talker, id: index}
-  });
-
-  if (params.codebase) {
-    results = results.filter(talker => talker.codebase === params.codebase)
-  }
-
-  if (params.dataOrigin) {
-    results = results
-      .filter(talker => talker.dataOrigins)
-      .filter(talker => talker.dataOrigins.some(x => x.dataOrigin === params.dataOrigin));
-  }
-
-  if (params.group) {
-    results = results.filter(talker => talker.group === params.group);
-  }
-
-  if (params.multiWorld) {
-    results = results.filter(talker => talker.multiWorld === params.multiWorld);
-  }
-
-  if (params.host) {
-    results = results
-      .filter(talker => talker.hosts)
-      .filter(talker => talker.hosts.some(x => x.hostname === params.host.hostname && x.port === params.host.port));
-  }
-
-  results.sort((a: Talker, b: Talker): number => {
-    const aSlug: string = (a.slug ?? getSlug(a.name)).replace('_', '');
-    const bSlug: string = (b.slug ?? getSlug(b.name)).replace('_', '');
-
-    return aSlug.localeCompare(bSlug);
-  });
-
-  if (order === 'desc') {
-    results.reverse();
-  }
-
-  return results;
+	return (activeTalkers?.talkers ?? []).some((activeTalker) => activeTalker.name === talker.name);
 }
 
-export function getCodebase(shortName: string): Codebase {
-  return codebases.find(x => x.shortName === shortName);
+/*
+ * Returns one of 'active', 'defunct' or 'unknown' for the current status of a talker.
+ *
+ * "unknown" in this instance means it has either no known hosts or has
+ * one or more potential hosts but isn't currently active.
+ */
+export async function getTalkerStatus(talker: Talker): Promise<string> {
+	if ((talker.hosts ?? []).length > 0 && (talker.hosts ?? []).every((host) => host?.blocked)) {
+		return 'defunct';
+	}
+
+	return (await isTalkerActive(talker)) ? 'active' : 'unknown';
 }
 
-export function getCodebases(): Codebase[] {
-  return [...codebases].sort((a, b) => a.shortName.localeCompare(b.shortName));
+/*
+ * Get a hard-coded talker slug or fallback to generate one based on the talker's name.
+ * I've changed the logic here a few times so some old paths might no longer work.
+ * This is a consolidated version of different slug functions so talkers can have
+ * permalinks and matching is more consistent.
+ */
+export function getTalkerSlug(talker: Pick<Talker, 'name' | 'slug'>): string {
+	/*
+	 * To prevent duplicates, a talker can have a hard-coded slug, like "atlantis", and "_atlantis".
+	 * I'm using underscore prefixes as a convention for now.
+	 */
+	if (talker?.slug) {
+		return talker.slug;
+	}
+
+	/*
+	 * I'm replacing /^A / before the slugify because one of the talkers is called A-Team
+   * and it would break compared to "A team..."
+	 */
+	return slugify(talker.name.replace(/^A /, ''), { lower: true })
+		.replace(/^the-/, '')
+		.replaceAll(/[^a-z0-9-]/g, '');
 }
 
-export function getDataOrigin(shortName: string): DataOrigin {
-  return dataOrigins.find(x => x.shortName === shortName);
+export function sortTalkersByName(items: Talker[]): Talker[] {
+	/*
+	 * Need to exclude _ here because duplicate talkers use, e.g. "_atlantis" as a name.
+	 * @see getTalkerSlug(..) for more on that.
+	 *
+	 * I'm sorting by slug because that takes care of the normalisation for me, even though
+	 * this function is called "...byName".
+	 */
+	return items.sort((a, b) =>
+		getTalkerSlug(a).replace('_', '').localeCompare(getTalkerSlug(b).replace('_', ''))
+	);
 }
 
-export function getDataOrigins(): DataOrigin[] {
-  return [...dataOrigins];
+export function findTalkerBySlug(slug: string): Talker | undefined {
+	const needle = slug.trim().toLowerCase();
+
+	if (!needle) {
+		return undefined;
+	}
+
+	const allTalkers = talkers as any[];
+
+	// Prefer an explicit slug field or canonical derived slug.
+	const bySlug = allTalkers.find((talker) => getTalkerSlug(talker) === needle);
+
+	if (bySlug) {
+		return bySlug as Talker;
+	}
+
+	// Fallback to searching by exact name.
+	const byName = allTalkers.find((talker) => (talker?.name ?? '').trim().toLowerCase() === needle);
+
+	if (byName) {
+		return byName as Talker;
+	}
+
+	return undefined;
 }
 
-export function getGroup(shortName: string): Group {
-  return groups.find(x => x.shortName === shortName);
+export function getTalker(params: { slug?: string; name?: string }): any {
+	if (params.slug) {
+		return findTalkerBySlug(params.slug);
+	}
+
+	if (params.name) {
+		return findTalkerBySlug(params.name);
+	}
+
+	return undefined;
 }
 
-export function getGroups(): Group[] {
-  return [...groups].sort((a, b) => a.shortName.localeCompare(b.shortName));
+/*
+ * Get a filtered list of talkers.
+ */
+export function getTalkers(params: any = {}): any[] {
+	const order: string = (params.order ?? 'asc').toLowerCase();
+	let results: any[] = [...(talkers as any[])];
+
+	results = results.map((talker, index) => {
+		return { ...talker, id: index };
+	});
+
+	if (params.codebase) {
+		results = results.filter((talker: any) => talker.codebase === params.codebase);
+	}
+
+	if (params.dataOrigin) {
+		results = results
+			.filter((talker: any) => talker.dataOrigins)
+			.filter((talker: any) => talker.dataOrigins.some((x: any) => x.dataOrigin === params.dataOrigin));
+	}
+
+	if (params.group) {
+		results = results.filter(
+			(talker: any) => (talker?.group ?? '').toLowerCase() === String(params.group).toLowerCase()
+		);
+	}
+
+	if (params.multiWorld) {
+		results = results.filter(
+			(talker: any) =>
+				(talker?.multiWorld ?? '').toLowerCase() === String(params.multiWorld).toLowerCase()
+		);
+	}
+
+	if (params.host) {
+		results = results
+			.filter((talker: any) => talker.hosts)
+			.filter((talker: any) =>
+				talker.hosts.some((x: any) => x.hostname === params.host.hostname && x.port === params.host.port)
+			);
+	}
+
+	if (params.spod) {
+		const spodName = String(params.spod).toLowerCase();
+		results = results.filter((talker: any) => {
+			const admins = (talker?.admins ?? []).map((x: string) => x.toLowerCase());
+			const coders = (talker?.coders ?? []).map((x: string) => x.toLowerCase());
+			return [...coders, ...admins].includes(spodName);
+		});
+	}
+
+	results.sort((a: any, b: any): number => {
+		const aSlug: string = getTalkerSlug(a).replace('_', '');
+		const bSlug: string = getTalkerSlug(b).replace('_', '');
+		return aSlug.localeCompare(bSlug);
+	});
+
+	if (order === 'desc') {
+		results.reverse();
+	}
+
+	return results;
 }
 
-export function getMultiWorld(shortName: string): MultiWorld {
-  return multiWorlds.find(x => x.shortName === shortName);
+export function getCodebase(shortName: string): any {
+	return (codebases as any[]).find((x) => x.shortName === shortName);
 }
 
-export function getMultiWorlds(): MultiWorld[] {
-  return [...multiWorlds].sort((a, b) => a.shortName.localeCompare(b.shortName));
+export function getCodebases(): any[] {
+	return [...(codebases as any[])].sort((a: any, b: any) => a.shortName.localeCompare(b.shortName));
 }
 
-export function getResources(): Resource[] {
-  return resources;
+export function getDataOrigin(shortName: string): any {
+	return (dataOrigins as any[]).find((x) => x.shortName === shortName);
 }
 
+export function getDataOrigins(): any[] {
+	return [...(dataOrigins as any[])];
+}
+
+export function getGroup(shortName: string): any {
+	return (groups as any[]).find((x) => x.shortName === shortName);
+}
+
+export function getGroups(): any[] {
+	return [...(groups as any[])].sort((a: any, b: any) => a.shortName.localeCompare(b.shortName));
+}
+
+export function getMultiWorld(shortName: string): any {
+	return (multiWorlds as any[]).find((x) => x.shortName === shortName);
+}
+
+export function getMultiWorlds(): any[] {
+	return [...(multiWorlds as any[])].sort((a: any, b: any) => a.shortName.localeCompare(b.shortName));
+}
+
+export function getResources(): any[] {
+	return resources as any;
+}

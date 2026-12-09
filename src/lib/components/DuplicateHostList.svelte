@@ -1,21 +1,23 @@
 <script lang="ts">
-  import { findTalkersByHost, getTalkerSlug } from '$lib/utils.ts';
+  import { getTalkerSlug } from '$lib/database';
+  import { getTalkers } from '$lib/database';
 
   let { talker } = $props();
 
-  const getDuplicateTalkers = (hosts: Array<Resource>): Array<Talker> => {
-    const duplicateTalkers: Array<Talker> = [];
+  const getDuplicateTalkers = (hosts: Array<any>): Array<any> => {
+    const duplicateTalkers: Array<any> = [];
 
-    hosts.forEach(item => {
-      findTalkersByHost(item.hostname, item.port)
-        .filter(t => t.name !== talker.name)
-        .filter(t => !t.group || t.group !== talker.group)
-        .map(t => ({...t, matchingHostname: item.hostname, matchingPort: item.port}))
-        .forEach(t => duplicateTalkers.push(t));
+    hosts.forEach((item) => {
+      getTalkers({ host: { hostname: item.hostname, port: item.port } })
+        .filter((t: any) => t.name !== talker.name)
+        .filter((t: any) => !t.group || t.group !== talker.group)
+        .map((t: any) => ({ ...t, matchingHostname: item.hostname, matchingPort: item.port }))
+        .forEach((t: any) => duplicateTalkers.push(t));
     });
 
-    return duplicateTalkers
-      .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')));
+    return duplicateTalkers.sort((a: any, b: any) =>
+      a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, ''))
+    );
   };
 
   const talkers = getDuplicateTalkers(talker?.hosts ?? []);
@@ -38,10 +40,10 @@
       </thead>
 
       <tbody>
-        {#each talkers as talker}
+        {#each talkers as t}
           <tr>
-            <td><a data-sveltekit-reload href={`/details/${getTalkerSlug(talker)}`}>{talker.name}</a></td>
-            <td><a href={`telnet:${talker.matchingHostname}:${talker.matchingPort}`}>{talker.matchingHostname}:{talker.matchingPort}</a></td>
+            <td><a data-sveltekit-reload href={`/details/${getTalkerSlug(t)}`}>{t.name}</a></td>
+            <td><a href={`telnet:${t.matchingHostname}:${t.matchingPort}`}>{t.matchingHostname}:{t.matchingPort}</a></td>
           </tr>
         {/each}
       </tbody>

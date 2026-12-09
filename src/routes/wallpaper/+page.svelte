@@ -1,6 +1,6 @@
 <script lang="ts">
 import { talkers } from '$lib/data/talkers.json';
-import { sortTalkersByName, getTalkerSlug } from '$lib/utils';
+import { getTalkerSlug, sortTalkersByName } from '$lib/database';
 
 const talkersWithScreencaps = sortTalkersByName(talkers).filter(x => x.screencaps).filter(x => !x.screencaps.every(path => path.includes('.map.')));
 </script>

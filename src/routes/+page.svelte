@@ -1,11 +1,10 @@
 <script lang="ts">
   import { onMount } from "svelte";
   import { formatDistanceToNow } from "date-fns";
-  import { getTalkerSlug } from "$lib/utils";
   import {
     getCodebase,
     getCodebases,
-    getSlug,
+    getTalkerSlug,
     getTalkers,
   } from "$lib/database";
   import { activeTalkersStore } from "$lib/stores/activeTalkers";
@@ -29,11 +28,11 @@
   let sortDirection: string = $state(DEFAULT_SORT_DIRECTION);
   let viewMode: string = $state(DEFAULT_VIEW_MODE);
 
-  let allTalkers: Talker[] = $state(getTalkers());
-  let activeTalkers: Talker[] = $state([]);
+  let allTalkers: any[] = $state(getTalkers());
+  let activeTalkers: any[] = $state([]);
 
   const loadSettings = (): void => {
-    const settings = JSON.parse(window.localStorage.getItem("filters"), "{}");
+    const settings = JSON.parse(window.localStorage.getItem("filters") ?? "{}") ?? {};
 
     codebaseFilter = settings?.codebaseFilter ?? "";
     searchFilter = settings?.searchFilter ?? "";
@@ -111,9 +110,9 @@
 
     switch (key) {
       case "name":
-        allTalkers.sort((a: Talker, b: Talker): number => {
-          const aSlug: string = (a.slug ?? getSlug(a.name)).replace("_", "");
-          const bSlug: string = (b.slug ?? getSlug(b.name)).replace("_", "");
+        allTalkers.sort((a: any, b: any): number => {
+          const aSlug: string = getTalkerSlug(a).replace("_", "");
+          const bSlug: string = getTalkerSlug(b).replace("_", "");
 
           if (sortDirection === "desc") {
             return bSlug.localeCompare(aSlug);
@@ -124,7 +123,7 @@
         break;
 
       case "updated":
-        allTalkers.sort((a: Talker, b: Talker): number => {
+        allTalkers.sort((a: any, b: any): number => {
           const aUpdatedAt: string = a.updatedAt ?? "";
           const bUpdatedAt: string = b.updatedAt ?? "";
 
@@ -137,7 +136,7 @@
         break;
 
       case "address":
-        allTalkers.sort((a: Talker, b: Talker): number => {
+        allTalkers.sort((a: any, b: any): number => {
           const aAddress: string = a.hostname ? `${a.hostname}{a.port}` : "";
           const bAddress: string = b.hostname ? `${b.hostname}{b.port}` : "";
 
@@ -150,7 +149,7 @@
         break;
 
       case "codebase":
-        allTalkers.sort((a: Talker, b: Talker): number => {
+        allTalkers.sort((a: any, b: any): number => {
           const aCodebase: string = a.codebase ?? "";
           const bCodebase: string = b.codebase ?? "";
 
@@ -163,7 +162,7 @@
         break;
 
       case "age-restriction":
-        allTalkers.sort((a: Talker, b: Talker): number => {
+        allTalkers.sort((a: any, b: any): number => {
           if (a.ageRestriction === b.ageRestriction) {
             return 0;
           }
@@ -184,7 +183,7 @@
         break;
 
       case "multi-world":
-        allTalkers.sort((a: Talker, b: Talker): number => {
+        allTalkers.sort((a: any, b: any): number => {
           if (typeof a.multiWorld === typeof b.multiWorld) {
             return 0;
           }
@@ -202,7 +201,7 @@
         break;
 
       case "status":
-        allTalkers.sort((a: Talker, b: Talker): number => {
+        allTalkers.sort((a: any, b: any): number => {
           if (a.isConnectable === b.isConnectable) {
             return 0;
           }
@@ -226,7 +225,7 @@
     saveSettings();
   };
 
-  const highlightActiveTalkers = (activeTalkerList) => {
+  const highlightActiveTalkers = (activeTalkerList: any) => {
     try {
       activeTalkers = activeTalkerList.talkers;
       lastCheckedDate = new Date(activeTalkerList.dateChecked);
@@ -244,14 +243,14 @@
             (activeTalker) => activeTalker.name === talker.name,
           );
 
-          talker.isClosed = talker.hosts.every((h) => h?.blocked);
+          talker.isClosed = talker.hosts.every((h: any) => h?.blocked);
 
           if (match) {
             talker.isConnectable = true;
             talker.hostname = match.hostname;
             talker.port = match.port;
           } else if (!talker.isClosed) {
-            const firstAvailableHost = talker.hosts.find((h) => !h?.blocked);
+            const firstAvailableHost = talker.hosts.find((h: any) => !h?.blocked);
 
             talker.isConnectable = false;
             talker.hostname = firstAvailableHost.hostname;
@@ -261,7 +260,7 @@
 
       error = "";
     } catch (err) {
-      error = err.message;
+      error = err instanceof Error ? err.message : String(err);
     }
 
     loading = false;
@@ -375,7 +374,7 @@
       <select
         bind:value={sortKey}
         id="sort-key"
-        onchange={(e) => handleSort(e.target.value, false)}
+        onchange={(e) => handleSort((e.target as HTMLSelectElement).value, false)}
       >
         <option value="name">Name</option>
         <option value="updated">Last updated</option>
