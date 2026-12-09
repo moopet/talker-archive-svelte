@@ -32,7 +32,8 @@
   let activeTalkers: any[] = $state([]);
 
   const loadSettings = (): void => {
-    const settings = JSON.parse(window.localStorage.getItem("filters") ?? "{}") ?? {};
+    const settings =
+      JSON.parse(window.localStorage.getItem("filters") ?? "{}") ?? {};
 
     codebaseFilter = settings?.codebaseFilter ?? "";
     searchFilter = settings?.searchFilter ?? "";
@@ -250,7 +251,9 @@
             talker.hostname = match.hostname;
             talker.port = match.port;
           } else if (!talker.isClosed) {
-            const firstAvailableHost = talker.hosts.find((h: any) => !h?.blocked);
+            const firstAvailableHost = talker.hosts.find(
+              (h: any) => !h?.blocked,
+            );
 
             talker.isConnectable = false;
             talker.hostname = firstAvailableHost.hostname;
@@ -374,7 +377,8 @@
       <select
         bind:value={sortKey}
         id="sort-key"
-        onchange={(e) => handleSort((e.target as HTMLSelectElement).value, false)}
+        onchange={(e) =>
+          handleSort((e.target as HTMLSelectElement).value, false)}
       >
         <option value="name">Name</option>
         <option value="updated">Last updated</option>
@@ -417,8 +421,12 @@
   </fieldset>
 
   <p>
-    Showing <strong>{filteredTalkers.length}</strong>
-    {filteredTalkers.length === 1 ? "result" : "results"}.
+    {#if filteredTalkers.length > 0}
+      Showing <strong>{filteredTalkers.length}</strong>
+      {filteredTalkers.length === 1 ? "result" : "results"}.
+    {:else}
+      No results match your filters.
+    {/if}
 
     {#if lastCheckedDate}
       <span class="breakpoint">
