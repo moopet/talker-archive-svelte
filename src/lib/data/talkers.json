@@ -320,6 +320,11 @@
       "name": "Haven"
     },
     {
+      "shortName": "island",
+      "name": "Playground Island",
+      "family": "pgplus"
+    },
+    {
       "shortName": "jats",
       "name": "JATS"
     },
@@ -3592,6 +3597,7 @@
       "name": "Island",
       "description": "Our talker is called Island, because we feel that we are an island amid the hordes of small, unprofessional, and unpredictible talkers. Since talkers essentially reflect the residents, we want to provide a great place to hang out, chat with friends, and make new friends.",
       "ewtooAbbr": "isl",
+      "codebase": "island",
       "screencaps": [
         "login/island.subnigra.com_8000.png"
       ],
@@ -3612,7 +3618,6 @@
         "MilambER"
       ],
       "yearOpened": 1997,
-      "codebase": "pgplus",
       "resources": [
 	      {
 		      "type": "website",
