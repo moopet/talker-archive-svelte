@@ -6,6 +6,7 @@
     getCodebase,
     getDataOrigins,
     getTalker,
+    getTalkerApiUrl,
     isRecentlyUpdated,
   } from "$lib/database";
   import ResourceList from "$lib/components/ResourceList.svelte";
@@ -160,6 +161,12 @@
   const otherResources: Array<Resource> = resources.filter(
     (resource) => !["website", "wayback", "email"].includes(resource.type),
   );
+
+  otherResources.push({
+    name: "API link",
+    type: "REST",
+    url: getTalkerApiUrl(talker),
+  });
 
   const getLocaleDescription = (location: string, language: string): string => {
     if (location && language) {
