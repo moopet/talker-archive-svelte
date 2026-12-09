@@ -84,13 +84,8 @@ export async function GET({ params, fetch }) {
 	const isDefunct =
 		(talker.hosts ?? []).length > 0 && (talker.hosts ?? []).every((host) => host?.blocked);
 
-	const screencaps = talker.screencaps?.map(
-		(path) => new URL(`/screencaps/${path}`, baseUrl).href
-	);
-
-	const textcaps = talker.textcaps?.map(
-		(path) => new URL(`/textcaps/${path}`, baseUrl).href
-	);
+	const screencaps = talker.screencaps?.map((path) => `/screencaps/${path}`);
+	const textcaps = talker.textcaps?.map((path) => `/textcaps/${path}`);
 
 	return json(
 		{
