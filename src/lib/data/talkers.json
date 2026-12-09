@@ -2694,6 +2694,7 @@
       "name": "Cultural Wasteland",
       "dataOrigins": ["spodlist"],
       "ewtooAbbr": "waste",
+      "updatedAt": "2026-12-09",
       "screencaps": [
         "login/culturalwasteland.tv_4000.png"
       ],
@@ -2706,8 +2707,12 @@
           "url": "dockyard@culturalwasteland.tv"
         },
         {
-          "type": "website",
+          "type": "connector",
           "url": "http://culturalwasteland.tv/"
+        },
+        {
+          "type": "wayback",
+          "url": "https://web.archive.org/web/20131208152321/http://culturalwasteland.tv/"
         }
       ],
       "hosts": [
