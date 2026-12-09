@@ -1,15 +1,17 @@
 <script lang="ts">
-  import { findTalkersByGroup, getTalkerSlug } from '$lib/utils';
-  import { groups } from '$lib/data/talkers.json';
+  import { getTalkerDetailsPermalink } from "$lib/database";
+  import { getGroup, getTalkers } from "$lib/database";
 
-  let { talker, shortName }: GroupProps = $props();
-  const nullGroup: Group = { shortName };
+  let { talker, shortName }: { talker: any; shortName: string } = $props();
+  const nullGroup: any = { shortName };
 
-  const group = (groups.find(item => item.shortName === shortName) ?? nullGroup) as Group;
+  const group = getGroup(shortName) ?? nullGroup;
 
-  const talkers: Talker[] = findTalkersByGroup(shortName)
-    .filter(t => t.name !== talker.name)
-    .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')));
+  const talkers = getTalkers({ group: shortName })
+    .filter((t: any) => t.name !== talker.name)
+    .sort((a: any, b: any) =>
+      a.name.replace(/^the /i, "").localeCompare(b.name.replace(/^the /i, "")),
+    );
 </script>
 
 <section>
@@ -42,9 +44,13 @@
     </thead>
 
     <tbody>
-      {#each talkers as talker}
+      {#each talkers as t}
         <tr>
-          <td><a data-sveltekit-reload href={`/details/${getTalkerSlug(talker)}`}>{talker.name}</a></td>
+          <td
+            ><a data-sveltekit-reload href={getTalkerDetailsPermalink(t)}
+              >{t.name}</a
+            ></td
+          >
         </tr>
       {/each}
     </tbody>
@@ -58,4 +64,3 @@
     max-width: 100%;
   }
 </style>
-

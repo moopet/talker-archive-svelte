@@ -4,7 +4,7 @@
   import { browser, dev } from '$app/environment';
   import { injectSpeedInsights } from '@vercel/speed-insights/sveltekit';
   import { injectAnalytics } from '@vercel/analytics/sveltekit'
-  import { getActiveTalkers } from '$lib/client-active-talkers';
+  import { fetchActiveTalkers } from '$lib/client-active-talkers';
   import { activeTalkersStore } from '$lib/stores/activeTalkers';
 
   injectSpeedInsights();
@@ -28,7 +28,7 @@
 
 	onMount(async () => {
     try {
-      const data = await getActiveTalkers();
+      const data = await fetchActiveTalkers();
       activeTalkersStore.set(data);
     } catch (err) {
       console.error('Failed to load active talkers:', err);

@@ -1,20 +1,21 @@
 <script lang="ts">
-  import { findTalkersByMultiWorld, getMultiWorld, getTalkerSlug } from '$lib/utils';
-  import { multiWorlds } from '$lib/data/talkers.json';
+  import { getTalkerDetailsPermalink } from "$lib/database";
+  import { getMultiWorld, getTalkers } from "$lib/database";
 
-  let { shortName }: MultiWorldProps = $props();
+  let { shortName }: { shortName: string } = $props();
   const multiWorld = getMultiWorld(shortName);
 
-  const talkers: Talker[] = findTalkersByMultiWorld(shortName)
-    .sort((a, b) => a.name.replace(/^the /i, '').localeCompare(b.name.replace(/^the /i, '')));
+  const talkers = getTalkers({ multiWorld: shortName }).sort((a: any, b: any) =>
+    a.name.replace(/^the /i, "").localeCompare(b.name.replace(/^the /i, "")),
+  );
 </script>
 
 <section>
-  {#if multiWorld.name}
+  {#if multiWorld?.name}
     <h2>{multiWorld.name}</h2>
   {/if}
 
-  {#if multiWorld.description}
+  {#if multiWorld?.description}
     <p>
       {@html multiWorld.description}
 
@@ -22,16 +23,15 @@
         (<a href={multiWorld.url}>read more&hellip;</a>)
       {/if}
     </p>
-  {:else}
-    {#if multiWorld.url}
-      <p>
-        This talker is part of a "multiple-worlds" group.
-        (<a href={multiWorld.url}>read more&hellip;</a>)
-      </p>
-    {/if}
+  {:else if multiWorld?.url}
+    <p>
+      This talker is part of a "multiple-worlds" group. (<a
+        href={multiWorld.url}>read more&hellip;</a
+      >)
+    </p>
   {/if}
 
-  <h3>Talkers in the "{multiWorld.name}" multi-world group</h3>
+  <h3>Talkers in the "{multiWorld?.name}" multi-world group</h3>
 
   <table>
     <thead>
@@ -41,9 +41,13 @@
     </thead>
 
     <tbody>
-      {#each talkers as talker}
+      {#each talkers as t}
         <tr>
-          <td><a data-sveltekit-reload href={`/details/${getTalkerSlug(talker)}`}>{talker.name}</a></td>
+          <td
+            ><a data-sveltekit-reload href={getTalkerDetailsPermalink(t)}
+              >{t.name}</a
+            ></td
+          >
         </tr>
       {/each}
     </tbody>

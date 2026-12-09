@@ -51,6 +51,7 @@ export type Talker = {
   description?: string;
   disambiguation?: string;
   ewtooAbbr?: string;
+  group?: string;
   hosts?: Host[];
   isClosed?: boolean;
   isConnectable?: boolean;
@@ -68,7 +69,18 @@ export type Talker = {
   yearOpened?: number;
 };
 
+export type Group = {
+  description?: string;
+  name: string;
+  shortName: string;
+};
+
 export type GroupProps = {
+  shortName: string;
+};
+
+export type MultiWorld = {
+  name: string;
   shortName: string;
 };
 
@@ -77,7 +89,7 @@ export type MultiWorldProps = {
 };
 
 export type TalkerCardProps = {
-  talkers: Talker;
+  talker: Talker;
 };
 
 export type LatestUpdatedTalkersProps = {

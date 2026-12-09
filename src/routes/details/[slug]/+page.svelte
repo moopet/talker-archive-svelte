@@ -2,8 +2,13 @@
   import { asset } from "$app/paths";
   import { page } from "$app/state";
   import type { Resource, Talker } from "$lib/types";
-  import { getCodebase, getDataOrigins, getTalker } from "$lib/database";
-  import { isUpdated } from "$lib/utils";
+  import {
+    getCodebase,
+    getDataOrigins,
+    getTalker,
+    getTalkerApiUrl,
+    isRecentlyUpdated,
+  } from "$lib/database";
   import ResourceList from "$lib/components/ResourceList.svelte";
   import TalkerStatus from "$lib/components/TalkerStatus.svelte";
   import MultiWorld from "$lib/components/MultiWorld.svelte";
@@ -15,9 +20,9 @@
     name: "Talker not found",
   };
 
-  const talker: Talker = page.params.slug
-    ? getTalker({ slug: page.params.slug })
-    : nullTalker;
+  const talker: Talker =
+    (page.params.slug ? getTalker({ slug: page.params.slug }) : undefined) ??
+    nullTalker;
 
   const getCodebaseDescription = (codebaseName: string): string => {
     const codebase = getCodebase(codebaseName);
@@ -157,6 +162,12 @@
     (resource) => !["website", "wayback", "email"].includes(resource.type),
   );
 
+  otherResources.push({
+    name: "API link",
+    type: "REST",
+    url: getTalkerApiUrl(talker),
+  });
+
   const getLocaleDescription = (location: string, language: string): string => {
     if (location && language) {
       return `This ${location}-based talker primarily used the ${language} language.`;
@@ -247,7 +258,7 @@
     <div>
       <h1>{name}</h1>
 
-      {#if isUpdated(talker)}
+      {#if isRecentlyUpdated(talker)}
         <p class="updated">Recently updated</p>
       {/if}
 
@@ -272,11 +283,15 @@
     {/if}
 
     {#if location || language}
-      <p class="dates">{getLocaleDescription(location, language)}</p>
+      <p class="dates">
+        {getLocaleDescription(location ?? "", language ?? "")}
+      </p>
     {/if}
 
     {#if yearOpened || yearClosed}
-      <p class="dates">{getDateDescription(yearOpened, yearClosed)}</p>
+      <p class="dates">
+        {getDateDescription(yearOpened ?? null, yearClosed ?? null)}
+      </p>
     {/if}
 
     {#if isSecure}
