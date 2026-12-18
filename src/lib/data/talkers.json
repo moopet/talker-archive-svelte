@@ -2572,6 +2572,7 @@
     },
     {
       "name": "Children of the Night",
+      "updatedAt": "2026-12-18",
       "dataOrigins": ["spodlist", "homepage"],
       "coders": [
         "enyc"
@@ -2585,7 +2586,7 @@
       ],
       "ageRestriction": "18+",
       "description": "We cater ta the forsaken o'society - gays, lesbians, bisexuals, transsexuals, crossdressers, goths, pagans, & freaks in general. Normal people are welcome.  Its jist that they scare us *grin*.",
-      "codebase": "nuts",
+      "codebase": "pgplus",
       "ewtooAbbr": "cotn",
       "screencaps": [
         "login/cotn.subnigra.com_6969.png",
