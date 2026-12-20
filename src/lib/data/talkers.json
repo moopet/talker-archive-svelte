@@ -762,33 +762,12 @@
       ]
     },
     {
-      "name": "Atlantis (SK)",
-      "slug": "_atlantis",
-      "location": "Slovakia",
-      "language": "Slovak",
-      "codebase": "nuts",
-      "dataOrigins": ["spodlist", "homepage"],
-      "disambiguation": "Not to be confused with <a href=\"/details/atlantis-ii\" data-sveltekit-reload>Atlantis II</a> or <a href=\"/details/atlantis\" data-sveltekit-reload>the other Atlantis</a>.",
-      "resources": [ 
-        {
-          "type": "wayback",
-          "url": "https://web.archive.org/web/20010401231905/http://www.atlantis.sk/"
-        }
-      ],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "atlantis.sk",
-          "port": 7000
-        }
-      ]
-    },
-    {
       "name": "Atlantis",
       "group": "atlantis",
       "slug": "atlantis",
+      "location": "United Kingdom",
       "yearOpened": 1998,
-      "disambiguation": "Not to be confused with <a href=\"/details/atlantis-ii\" data-sveltekit-reload>Atlantis II</a> or <a href=\"/details/_atlantis\" data-sveltekit-reload>the other Atlantis</a>.",
+      "disambiguation": "Not to be confused with <a href=\"/details/atlantis-ii\" data-sveltekit-reload>Atlantis II</a> or <a href=\"/details/sasslantis-2000\" data-sveltekit-reload>Sasslantis 2000</a>.",
       "dataOrigins": ["memory"],
       "ewtooAbbr": "atl",
       "notes": "Originally based on Sensi-Summink, but extended heavily, first by Swish, and then later by Muppet, Atlantis was a smaller talker with a core of regulars who were prepared to put up with a lot of sarcasm and in-jokes - but it still welcomed newbies if they didn't mind the \"relaxed rules\".<br>For most of its existence, it was hosted on custard.org.",
@@ -865,7 +844,7 @@
     {
       "name": "Atlantis II",
       "slug": "atlantis-ii",
-      "disambiguation": "Not to be confused with either <a href=\"/details/atlantis\" data-sveltekit-reload>Atlantis</a> or <a href=\"/details/_atlantis\" data-sveltekit-reload>the other Atlantis</a>.",
+      "disambiguation": "Not to be confused with either <a href=\"/details/atlantis\" data-sveltekit-reload>Atlantis</a> or <a href=\"/details/sasslantis-2000\" data-sveltekit-reload>Sasslantis 2000</a>.",
       "description": "This place is Atlantis-][, one of the best talkers on the net today. Atlantis has achieved this through the belief that our users make the talker what it is. Our Staff is always ready to assist you in any way they can. Over 1000 people daily come to chat there...",
       "codebase": "nuts",
       "location": "USA",
@@ -4437,13 +4416,21 @@
     },
     {
       "name": "Sasslantis 2000",
+      "updatedAt": "2026-12-20",
+      "location": "Slovakia",
+      "language": "Slovak",
       "codebase": "nuts",
       "ewtooAbbr": "s2k",
-      "dataOrigins": ["spodlist"],
+      "disambiguation": "Not to be confused with <a href=\"/details/atlantis\" data-sveltekit-reload>Atlantis</a> or <a href=\"/details/atlantis-ii\" data-sveltekit-reload>Atlantis II</a>.",
+      "dataOrigins": ["spodlist", "homepage"],
       "screencaps": [
         "login/sass.jg.ee_2010.png"
       ],
       "resources": [
+        {
+          "type": "wayback",
+          "url": "https://web.archive.org/web/20010401231905/http://www.atlantis.sk/"
+        },
         {
           "type": "wayback",
           "url": "https://web.archive.org/web/20030323041535/http://sass.jg.ee/"
@@ -4461,7 +4448,8 @@
         },
         {
           "blocked": true,
-          "hostname": "atlantis.sk"
+          "hostname": "atlantis.sk",
+          "port": 7000
         },
         {
           "blocked": true,
