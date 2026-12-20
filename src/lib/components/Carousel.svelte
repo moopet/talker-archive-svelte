@@ -16,6 +16,10 @@
   let dragging = $state(false);
   let startX = 0;
   let startScrollLeft = 0;
+  let pointerId: number | null = null;
+  let dragStarted = false;
+
+  const DRAG_THRESHOLD = 5;
 
   function updateButtons() {
     if (!track) {
@@ -39,22 +43,49 @@
       return;
     }
 
-    dragging = true;
+    // Don't intercept clicking the card because it breaks the world.
+    pointerId = event.pointerId;
     startX = event.clientX;
     startScrollLeft = track.scrollLeft;
-    track.setPointerCapture(event.pointerId);
   }
 
   function drag(event: PointerEvent) {
-    if (!track || !dragging) {
+    if (!track || pointerId !== event.pointerId) {
       return;
     }
 
-    track.scrollLeft = startScrollLeft - (event.clientX - startX);
+    const delta = event.clientX - startX;
+
+    if (!dragStarted) {
+      if (Math.abs(delta) < DRAG_THRESHOLD) {
+        return;
+      }
+
+      dragStarted = true;
+      dragging = true;
+      track.setPointerCapture(event.pointerId);
+    }
+
+    track.scrollLeft = startScrollLeft - delta;
   }
 
-  function stopDrag() {
+  function stopDrag(event?: PointerEvent) {
+    if (event && pointerId !== null && event.pointerId !== pointerId) {
+      return;
+    }
+
+    if (
+      dragStarted &&
+      track &&
+      pointerId !== null &&
+      track.hasPointerCapture(pointerId)
+    ) {
+      track.releasePointerCapture(pointerId);
+    }
+
     dragging = false;
+    dragStarted = false;
+    pointerId = null;
   }
 
   // Buttons start disabled, so without an initial check (and a check whenever
