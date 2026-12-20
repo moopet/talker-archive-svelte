@@ -6,14 +6,16 @@
     isRecentlyUpdated,
   } from "$lib/database";
   import { activeTalkersStore } from "$lib/stores/activeTalkers";
+  import type { Talker } from "$lib/types";
 
-  let { talker }: { talker: any } = $props();
+  let { talker }: { talker: Talker } = $props();
 
   const defaultImage = "/placeholder.png";
-  const src =
-    (talker?.screencaps?.length ?? 0 > 0)
+  let src = $derived(
+    talker?.screencaps && talker?.screencaps.length > 0
       ? `/screencaps/${talker.screencaps[0]}`
-      : defaultImage;
+      : defaultImage,
+  );
 
   let isActive = $state(false);
 
@@ -42,24 +44,12 @@
 <style>
   a {
     display: flex;
-    border: 1px solid var(--border-color, #333333);
-    border-radius: 4px;
-    background-color: var(--card-background-color, black);
-    color: var(--card-text-color, white);
+    color: #aaa;
     flex-direction: column;
     text-decoration: none;
     justify-content: space-between;
     overflow: hidden;
     position: relative;
-
-    &.active {
-      border-color: green;
-
-      span {
-        background-color: green;
-        color: white;
-      }
-    }
 
     &.updated::after {
       content: "Updated";
@@ -74,20 +64,29 @@
       font-weight: bold;
       text-transform: uppercase;
     }
+
+    &:hover,
+    &:focus {
+      img {
+        opacity: 0.6;
+      }
+    }
   }
 
   span {
-    padding-inline-start: 1rem;
-    padding-inline-end: 1rem;
-    padding-block-start: 1rem;
-    padding-block-end: 1rem;
+    padding-block: 0.5rem;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
   }
 
   img {
-    width: 260px;
-    height: 185px;
+    width: 210px;
+    height: 250px;
+    border-inline: 5px solid black;
+    border-block-start: 50px solid black;
+    border-block-end: 110px solid black;
+    transition: opacity 0.3s;
+    border-radius: 0.3rem;
   }
 </style>
