@@ -186,18 +186,39 @@ export function getTalkers(params: any = {}): any[] {
 
 	if (params.spod) {
 		const spodName = String(params.spod).toLowerCase();
+
 		results = results.filter((talker: any) => {
 			const admins = (talker?.admins ?? []).map((x: string) => x.toLowerCase());
 			const coders = (talker?.coders ?? []).map((x: string) => x.toLowerCase());
+
 			return [...coders, ...admins].includes(spodName);
 		});
 	}
 
-	results.sort((a: any, b: any): number => {
-		const aSlug: string = getTalkerSlug(a).replace('_', '');
-		const bSlug: string = getTalkerSlug(b).replace('_', '');
-		return aSlug.localeCompare(bSlug);
-	});
+	if (params.updated) {
+		results = results.filter((talker: any) => {
+			return isRecentlyUpdated(talker);
+		})
+
+		results.sort((a: any, b: any): number => {
+			const aDate: Date = new Date(a?.updatedAt ?? "1970-01-01");
+			const bDate: Date = new Date(b?.updatedAt ?? "1970-01-01");
+
+			if (aDate == bDate) {
+				return 0;
+			}
+
+			return aDate > bDate ? 0 : 1;
+		});
+	}
+	else {
+		results.sort((a: any, b: any): number => {
+			const aSlug: string = getTalkerSlug(a).replace('_', '');
+			const bSlug: string = getTalkerSlug(b).replace('_', '');
+
+			return aSlug.localeCompare(bSlug);
+		});
+	}
 
 	if (order === 'desc') {
 		results.reverse();
