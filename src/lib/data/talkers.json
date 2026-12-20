@@ -5552,11 +5552,11 @@
     },
     {
       "name": "Emerald Isle",
-      "updatedAt": "2026-11-29",
+      "updatedAt": "2026-12-20",
       "disambiguation": "Not to be confused with <a data-sveltekit-reload href=\"/details/fantasia-emerald-isle\">Fantasia Emerald Isle</a>.",
       "description": "The Emerald Isle design is based on Kodiak Alaska. Kodiak Island's nickname is The Emerald Isle.",
       "dataOrigins": ["spodlist", "mudstats", "facebook", "homepage"],
-      "notes": "tHuNdEr rebuilt the talker in 2026 to use a new, custom, web interface to replace the old AmNUTS version. The host listed below is intended to be accessed by a browser rather than telnet.",
+      "notes": "tHuNdEr rebuilt the talker in 2026 to use a new, custom, web interface to replace the old AmNUTS version.<br>The main host (port 443) listed below is intended to be accessed by a web browser rather than telnet.<br>The host on port 5000 requires SSH, and is not an SSL talker connection. ",
       "ewtooAbbr": "ei",
       "codebase": "wets",
       "admins": [
@@ -5602,6 +5602,11 @@
           "port": 443,
           "secure": true,
           "web": true
+        },
+        {
+          "hostname": "emisle.hostdango.com",
+          "port": 5000,
+          "secure": true
         },
         {
           "blocked": true,
