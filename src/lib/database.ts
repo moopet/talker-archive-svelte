@@ -35,6 +35,8 @@ export function getLocationFlagEmoji(location: string): string {
 		"mexico": "🇲🇽",
 		"de": "🇩🇪",
 		"germany": "🇩🇪",
+		"sk": "🇸🇰",
+		"slovakia": "🇸🇰"
 	}
 
 	if (!locationFlags[location.toLowerCase()]) {
