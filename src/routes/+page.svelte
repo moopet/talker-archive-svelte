@@ -10,6 +10,9 @@
   } from "$lib/database";
   import { activeTalkersStore } from "$lib/stores/activeTalkers";
   import TalkerCard from "$lib/components/TalkerCard.svelte";
+  import Carousel from "$lib/components/Carousel.svelte";
+  import Rolodex from "$lib/components/Rolodex.svelte";
+  import SectionHeader from "$lib/components/SectionHeader.svelte";
 
   const DEFAULT_VIEW_MODE = "grid";
   const DEFAULT_SORT_KEY = "name";
@@ -82,11 +85,7 @@
       .filter(
         (x) =>
           screencapFilter === "show" || x.screencaps || viewMode === "list",
-      )
-      .map((talker, i) => ({
-        ...talker,
-        __key: talker.slug ?? talker.name ?? `talker-${i}`,
-      })),
+      ),
   );
 
   const getSortIndicator = (key: string): string => {
@@ -288,6 +287,8 @@
 <section>
   <h1>Talker database</h1>
 
+  <Carousel title="Recently updated" talkers={getTalkers({ updated: true })} />
+
   {#if error}
     <p class="error">There was an error fetching the data.</p>
 
@@ -299,6 +300,8 @@
     </p>
   {/if}
 
+  <SectionHeader href="#">Recently added</SectionHeader>
+  <SectionHeader href="#">Recently updated</SectionHeader>
   {#if lastCheckedDate}
     <h2>
       <span class="active-count"
@@ -441,7 +444,7 @@
   {#if filteredTalkers.length > 0}
     {#if viewMode === "grid"}
       <ol>
-        {#each filteredTalkers as talker (talker.id)}
+        {#each filteredTalkers as talker (getTalkerSlug(talker))}
           <li><TalkerCard {talker} /></li>
         {/each}
       </ol>
@@ -494,7 +497,7 @@
         </thead>
 
         <tbody>
-          {#each filteredTalkers as talker (talker.id)}
+          {#each filteredTalkers as talker (getTalkerSlug(talker))}
             <tr>
               <td class="name"
                 ><a href={getTalkerDetailsPermalink(talker)}>{talker.name}</a
