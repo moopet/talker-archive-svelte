@@ -961,6 +961,8 @@
     },
     {
       "name": "The Storm",
+      "slug": "the-storm",
+      "disambiguation": "Not to be confused with <a href=\"/details/storm\" data-sveltekit-reload>Storm</a>.",
       "dataOrigins": ["ewtoo"],
       "hosts": [
         {
@@ -991,18 +993,6 @@
           "blocked": true,
           "hostname": "my-harmonix.com",
           "port": 4321
-        }
-      ]
-    },
-    {
-      "name": "BHS",
-      "codebase": "ewtoo",
-      "dataOrigins": ["ewtoo"],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "yerevan.acp.da.ru",
-          "port": 7777
         }
       ]
     },
@@ -2422,7 +2412,8 @@
     {
       "name": "The Caverns",
       "disambiguation": "Not to be confused with <a href=\"/details/the-caves\" data-sveltekit-reload>The Caves</a>.",
-      "dataOrigins": ["maddhouse"],
+      "dataOrigins": ["maddhouse", "greatbiglist"],
+      "location": "USA",
       "hosts": [
         {
           "blocked": true,
@@ -4384,18 +4375,6 @@
       ]
     },
     {
-      "name": "Caverns",
-      "location": "USA",
-      "dataOrigins": ["greatbiglist"],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "caverns.citycom.net",
-          "port": 5050
-        }
-      ]
-    },
-    {
       "name": "Forest",
       "dataOrigins": ["spodlist"],
       "location": "Australia",
@@ -5177,6 +5156,7 @@
     {
       "name": "Playground",
       "dataOrigins": ["maddhouse"],
+      "disambiguation": "Not to be confused with <a href=\"/details/the-playground\" data-sveltekit-reload>The Playground</a>.",
       "disambiguation": "Replaced by <a href=\"/details/playground-too\" data-sveltekit-reload>Playground Too</a>.",
       "hosts": [
         {
@@ -6215,16 +6195,6 @@
       ]
     },
     {
-      "name": "Tower",
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "host.vivid.net",
-          "port": 8008
-        }
-      ]
-    },
-    {
       "name": "Underworld",
       "codebase": "pgplus",
       "updatedAt": "2026-12-05",
@@ -6959,6 +6929,8 @@
     {
       "name": "NoWhereLand",
       "description": "NoWhereLand is a true time ncohafmuta based talker. Its theme is loosely based on The Beatles, their music and history. But being a Beatles fan is not required. We like to rap or chat about all sorts of things here.",
+      "dataOrigins": [ "maddhouse", "dune", "homepage", "news" ],
+      "ageRestriction": "18+",
       "codebase": "ncohafmuta",
       "resources": [
         {
@@ -6975,6 +6947,11 @@
           "blocked": true,
           "hostname": "nowhereland.dune.net",
           "port": 1234
+        },
+        {
+          "blocked": true,
+          "hostname": "216.172.181.2",
+          "port": 9999
         }
       ]
     },
@@ -8638,7 +8615,7 @@
     {
       "name": "The Order",
       "ageRestriction": "13+",
-      "dataOrigins": ["maddhouse"],
+      "dataOrigins": ["maddhouse", "crossroads"],
       "resources": [
         {
           "type": "wayback",
@@ -9769,7 +9746,9 @@
     },
     {
       "name": "B.H.S.",
-      "dataOrigins": ["talkers.ws"],
+      "slug": "bhs",
+      "codebase": "ewtoo",
+      "dataOrigins": ["ewtoo", "talkers.ws"],
       "hosts": [
         {
           "blocked": true,
@@ -11493,17 +11472,6 @@
         {
           "blocked": true,
           "hostname": "darkstar.icdc.com",
-          "port": 3000
-        }
-      ]
-    },
-    {
-      "name": "Order",
-      "dataOrigins": ["crossroads"],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "mergetel.com",
           "port": 3000
         }
       ]
@@ -13996,17 +13964,6 @@
       ]
     },
     {
-      "name": "Teranet",
-      "dataOrigins": ["talkers.ws"],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "tera.dune.net",
-          "port": 9111
-        }
-      ]
-    },
-    {
       "name": "The Family",
       "dataOrigins": ["maddhouse"],
       "hosts": [
@@ -14632,18 +14589,6 @@
           "blocked": true,
           "hostname": "talker.com",
           "port": 3210
-        }
-      ]
-    },
-    {
-      "name": "House Party",
-      "description": "Looking for a great place to hang out and chat with your friends around the world. If your answer is yes then come to House Party. You can play a nice game of paintball, send ascii pictures to your friends, or just hang out and chat. Lots more fun stuff is waiting for you.",
-      "dataOrigins": ["talker.com"],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "moink.nmsu.edu",
-          "port": 8000
         }
       ]
     },
@@ -16170,6 +16115,7 @@
     },
     {
       "name": "Storm",
+      "disambiguation": "Not to be confused with <a href=\"/details/the-storm\" data-sveltekit-reload>The Storm</a>.",
       "dataOrigins": ["maddhouse"],
       "resources": [
         {
@@ -17639,14 +17585,24 @@
     },
     {
       "name": "Post Partum",
-      "dataOrigins": ["spodlist", "homepage"],
+      "dataOrigins": ["spodlist", "maddhouse", "homepage"],
+      "codebase": "pgplus",
       "resources": [
+        {
+          "type": "wayback",
+          "url": "https://web.archive.org/web/20010304125315/http://www.liquid.spod.org/%7Emodifier"
+        },
         {
           "type": "wayback",
           "url": "https://web.archive.org/web/20040924024258/http://the-party-talker.tripod.com/"
         }
       ],
       "hosts": [
+        {
+          "blocked": true,
+          "hostname": "oi.liquid.spod.org",
+          "port": 3000
+        },
         {
           "blocked": true,
           "hostname": "stimpy.2y.net",
@@ -18459,22 +18415,8 @@
     },
     {
       "name": "House Party",
-      "slug": "_house-party",
-      "disambiguation": "Not to be confused with <a href=\"/details/house-party\" data-sveltekit-reload>the <em>other</em> House Party</a>.",
-      "dataOrigins": ["maddhouse"],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "moink.nmsu.edu",
-          "port": 8000
-        }
-      ]
-    },
-    {
-      "name": "House Party",
-      "slug": "house-party",
-      "disambiguation": "Not to be confused with <a href=\"/details/_house-party\" data-sveltekit-reload>the <em>other</em> House Party</a>.",
-      "dataOrigins": ["maddhouse"],
+      "description": "Looking for a great place to hang out and chat with your friends around the world. If your answer is yes then come to House Party. You can play a nice game of paintball, send ascii pictures to your friends, or just hang out and chat. Lots more fun stuff is waiting for you.",
+      "dataOrigins": ["maddhouse", "talker.com"],
       "resources": [
         {
           "type": "wayback",
@@ -18482,6 +18424,11 @@
         }
       ],
       "hosts": [
+        {
+          "blocked": true,
+          "hostname": "moink.nmsu.edu",
+          "port": 8000
+        },
         {
           "blocked": true,
           "hostname": "yukari.univnorthco.edu",
@@ -18623,24 +18570,6 @@
           "blocked": true,
           "hostname": "patriot.net",
           "port": 5000
-        }
-      ]
-    },
-    {
-      "name": "Post Partum",
-      "dataOrigins": ["maddhouse"],
-      "codebase": "pgplus",
-      "resources": [
-        {
-          "type": "wayback",
-          "url": "https://web.archive.org/web/20010304125315/http://www.liquid.spod.org/%7Emodifier"
-        }
-      ],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "oi.liquid.spod.org",
-          "port": 3000
         }
       ]
     },
@@ -20056,6 +19985,8 @@
     },
     {
       "name": "The Playground",
+      "slug": "the-playground",
+      "disambiguation": "Not to be confused with <a href=\"/details/playground\" data-sveltekit-reload>Playground</a>.",
       "location": "USA",
       "resources": [
         {
@@ -21561,33 +21492,6 @@
           "blocked": true,
           "hostname": "dune.net",
           "port": 3030
-        }
-      ]
-    },
-    {
-      "name": "NoWhereLand",
-      "description": "Realm of the Fab Four! - The Beatles! If you are 18+ - Let's ROCK N ROLL!",
-      "dataOrigins": [ "maddhouse", "dune", "homepage", "news" ],
-      "ageRestriction": "18+",
-      "admins": [
-        "Man"
-      ],
-      "resources": [
-        {
-          "type": "wayback",
-          "url": "https://web.archive.org/web/20010429163928/http://nowhereland.dune.net/"
-        }
-      ],
-      "hosts": [
-        {
-          "blocked": true,
-          "hostname": "dune.net",
-          "port": 1234
-        },
-        {
-          "blocked": true,
-          "hostname": "216.172.181.2",
-          "port": 9999
         }
       ]
     },
