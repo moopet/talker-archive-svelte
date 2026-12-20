@@ -12,7 +12,6 @@
   import TalkerCard from "$lib/components/TalkerCard.svelte";
   import Carousel from "$lib/components/Carousel.svelte";
   import Rolodex from "$lib/components/Rolodex.svelte";
-  import SectionHeader from "$lib/components/SectionHeader.svelte";
 
   const DEFAULT_VIEW_MODE = "grid";
   const DEFAULT_SORT_KEY = "name";
@@ -300,8 +299,6 @@
     </p>
   {/if}
 
-  <SectionHeader href="#">Recently added</SectionHeader>
-  <SectionHeader href="#">Recently updated</SectionHeader>
   {#if lastCheckedDate}
     <h2>
       <span class="active-count"
