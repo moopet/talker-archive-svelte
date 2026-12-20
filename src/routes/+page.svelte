@@ -758,14 +758,8 @@
     padding-inline-start: 0;
     display: flex;
     flex-wrap: wrap;
-    justify-content: center;
+    justify-content: flex-start;
     gap: 1rem;
-  }
-
-  @media (min-width: 1100px) {
-    ol {
-      justify-content: space-between;
-    }
   }
 
   li {

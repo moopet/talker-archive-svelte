@@ -8,6 +8,42 @@ import type { Talker } from '$lib/types';
 
 const RECENTLY_UPDATED_WINDOW_DAYS = 90;
 
+export function getLocationFlagEmoji(location: string): string {
+	const locationFlags = {
+		"us": "🇺🇸",
+		"usa": "🇺🇸",
+		"ca": "🇨🇦",
+		"canada": "🇨🇦",
+		"uk": "🇬🇧",
+		"united kingdom": "🇬🇧",
+		"nl": "🇳🇱",
+		"netherlands": "🇳🇱",
+		"au": "🇦🇺",
+		"australia": "🇦🇺",
+		"pt": "🇵🇹",
+		"portugal": "🇵🇹",
+		"ch": "🇨🇭",
+		"switzerland": "🇨🇭",
+		"gu": "🇬🇺",
+		"guam": "🇬🇺",
+		"it": "🇮🇹",
+		"italy": "🇮🇹",
+		"scotland": "🏴󠁧󠁢󠁳󠁣󠁴󠁿",
+		"ee": "🇪🇪",
+		"estonia": "🇪🇪",
+		"mx": "🇲🇽",
+		"mexico": "🇲🇽",
+		"de": "🇩🇪",
+		"germany": "🇩🇪",
+	}
+
+	if (!locationFlags[location.toLowerCase()]) {
+		return '';
+	}
+
+	return locationFlags[location.toLowerCase()];
+}
+
 export function isRecentlyUpdated(talker: Talker): talker is Talker & { updatedAt: string } {
 	if (!talker.updatedAt) {
 		return false;

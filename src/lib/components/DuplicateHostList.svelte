@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { getTalkerDetailsPermalink } from "$lib/database";
+  import Carousel from "$lib/components/Carousel.svelte";
   import { getTalkers } from "$lib/database";
 
   let { talker } = $props();
@@ -27,48 +27,15 @@
   const talkers = getDuplicateTalkers(talker?.hosts ?? []);
 </script>
 
-{#if talkers.length > 0}
-  <section>
-    <h2>Other talkers that share the same address (host and port)</h2>
-
+{#if talkers.length}
+  <Carousel
+    title={"Other talkers that share the same address (host and port)"}
+    {talkers}
+  >
     <p>
       These could simply be different talkers reusing the same ports over time,
       but they are also potentially duplicates, replacements or mistakes in the
       data library.
     </p>
-
-    <table>
-      <thead>
-        <tr>
-          <th>Talker name</th>
-          <th>Address</th>
-        </tr>
-      </thead>
-
-      <tbody>
-        {#each talkers as t}
-          <tr>
-            <td
-              ><a data-sveltekit-reload href={getTalkerDetailsPermalink(t)}
-                >{t.name}</a
-              ></td
-            >
-            <td
-              ><a href={`telnet:${t.matchingHostname}:${t.matchingPort}`}
-                >{t.matchingHostname}:{t.matchingPort}</a
-              ></td
-            >
-          </tr>
-        {/each}
-      </tbody>
-    </table>
-  </section>
+  </Carousel>
 {/if}
-
-<style>
-  section {
-    text-align: left;
-    width: 100%;
-    max-width: 100%;
-  }
-</style>

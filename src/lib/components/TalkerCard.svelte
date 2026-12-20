@@ -36,6 +36,7 @@
   href={getTalkerDetailsPermalink(talker)}
   class:active={isActive}
   class:updated={isRecentlyUpdated(talker)}
+  data-sveltekit-reload
 >
   <img {src} alt="" />
   <span>{talker.name}</span>
@@ -63,6 +64,22 @@
       font-size: 0.75rem;
       font-weight: bold;
       text-transform: uppercase;
+      z-index: 1;
+    }
+
+    &.active::before {
+      content: "Online";
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-start: 0.5rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background-color: var(--status-active-pill-background-color);
+      color: var(--status-active-pill-color);
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      z-index: 1;
     }
 
     &:hover,
@@ -84,8 +101,8 @@
     width: 210px;
     height: 250px;
     border-inline: 5px solid black;
-    border-block-start: 50px solid black;
-    border-block-end: 110px solid black;
+    border-block-start: 70px solid black;
+    border-block-end: 90px solid black;
     transition: opacity 0.3s;
     border-radius: 0.3rem;
   }

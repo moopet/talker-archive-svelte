@@ -1,4 +1,5 @@
 <script lang="ts">
+  import type { Snippet } from "svelte";
   import type { Talker } from "$lib/types";
   import { getTalkerSlug } from "$lib/database";
   import TalkerCard from "$lib/components/TalkerCard.svelte";
@@ -6,9 +7,10 @@
   type Props = {
     title?: string;
     talkers?: Talker[];
+    children?: Snippet;
   };
 
-  const { title, talkers = [] }: Props = $props();
+  const { title, children, talkers = [] }: Props = $props();
 
   let track = $state<HTMLUListElement>();
   let canScrollLeft = $state(false);
@@ -137,6 +139,10 @@
     </div>
   </div>
 
+  {#if children}
+    <div class="description">{@render children()}</div>
+  {/if}
+
   <ul
     bind:this={track}
     class:dragging
@@ -161,6 +167,7 @@
 <style>
   section {
     max-width: 100%;
+    margin-inline: 0;
   }
 
   .header {
@@ -168,6 +175,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 1rem;
+  }
+
+  .description {
+    text-align: start;
   }
 
   h2 {
@@ -179,14 +190,6 @@
     font-size: 1.4rem;
     position: relative;
     border: none;
-
-    &:after {
-      content: ">";
-      margin-inline-start: 0.3rem;
-      font-size: 1.3rem;
-      position: absolute;
-      top: 0;
-    }
   }
 
   .controls {
