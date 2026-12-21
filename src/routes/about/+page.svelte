@@ -102,8 +102,7 @@
     spods marked as a coder or admin of any talker here.
   </p>
   <p>
-    Until recently there have been a few bigger Facebook groups that would help
-    out, but that feature is being shut down.
+    There are a few Facebook groups that might be able to help out, but they're not all that active.
   </p>
 </section>
 
