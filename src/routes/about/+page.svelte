@@ -48,8 +48,8 @@
     >. This may or may not be particularly up-to-date.
   </p>
   <p>
-    You can also fetch a single talker (archive metadata plus live connection status)
-    at <code>/api/&lt;slug&gt;</code>, for example
+    You can also fetch a single talker (archive metadata plus live connection
+    status) at <code>/api/&lt;slug&gt;</code>, for example
     <a href="https://talkers.moopet.net/api/resort">/api/resort</a>.
   </p>
 
@@ -102,7 +102,17 @@
     spods marked as a coder or admin of any talker here.
   </p>
   <p>
-    There are a few Facebook groups that might be able to help out, but they're not all that active.
+    There are a few Facebook groups that might be able to help out, but they're
+    not all that active.
+  </p>
+
+  <h2 id="spods">
+    Who created this and what's their relationship to all these talkers?
+  </h2>
+  <p>
+    I'm <a href="/spods/moopet">moopet</a>, though I've gone by other names at
+    different times. My personal website has
+    <a href="https://moopet.net/about">a better "about" section</a>.
   </p>
 </section>
 
