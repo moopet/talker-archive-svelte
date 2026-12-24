@@ -286,8 +286,6 @@
 <section>
   <h1>Talker database</h1>
 
-  <Carousel title="Recently updated" talkers={getTalkers({ updated: true })} />
-
   {#if error}
     <p class="error">There was an error fetching the data.</p>
 
