@@ -38,7 +38,7 @@
   class:updated={isRecentlyUpdated(talker)}
   data-sveltekit-reload
 >
-  <img {src} alt="" />
+  <img {src} class={src == defaultImage ? "placeholder" : ""} alt="" />
   <span>{talker.name}</span>
 </a>
 
@@ -105,5 +105,9 @@
     border-block-end: 90px solid black;
     transition: opacity 0.3s;
     border-radius: 0.3rem;
+  }
+
+  .placeholder {
+    border: none;
   }
 </style>

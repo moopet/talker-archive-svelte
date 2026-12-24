@@ -256,9 +256,11 @@
   <TalkerStatus {talker} />
 
   <section class="hero">
-    <div>
-      <img src={heroImage} alt="" />
-    </div>
+    {#if loginScreencaps.length > 0}
+      <div class="screencap">
+        <img src={heroImage} alt="" />
+      </div>
+    {/if}
 
     <div>
       <h1>{name}</h1>
@@ -459,5 +461,9 @@
     color: var(--color-dark);
     font-size: 0.85rem;
     font-weight: bold;
+  }
+
+  .screencap {
+    border: 10px solid black;
   }
 </style>
