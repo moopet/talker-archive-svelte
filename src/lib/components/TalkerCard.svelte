@@ -39,12 +39,13 @@
   data-sveltekit-reload
 >
   <img {src} class={src == defaultImage ? "placeholder" : ""} alt="" />
-  <span>{talker.name}</span>
+  <span title={talker.name}>{talker.name}</span>
 </a>
 
 <style>
   a {
     display: flex;
+    width: 210px;
     color: #aaa;
     flex-direction: column;
     text-decoration: none;
