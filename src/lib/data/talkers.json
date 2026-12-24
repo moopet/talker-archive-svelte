@@ -4958,6 +4958,9 @@
       "screencaps": [
         "login/surfers.fysh.org_4242.png"
       ],
+      "textcaps": [
+        "login/surfers.fysh.org_4242.txt"
+      ],
       "hosts": [
         {
           "hostname": "surfers.fysh.org",
@@ -5038,6 +5041,9 @@
       ],
       "screencaps": [
         "login/nosuchluck.incredulous.org_7979.png"
+      ],
+      "textcaps": [
+        "login/nosuchluck.incredulous.org_7979.txt"
       ],
       "resources": [
         {
