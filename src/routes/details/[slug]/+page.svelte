@@ -5,6 +5,7 @@
   import {
     getCodebase,
     getDataOrigins,
+    getLocationFlagEmoji,
     getTalker,
     getTalkerApiUrl,
     isRecentlyUpdated,
@@ -169,15 +170,19 @@
   });
 
   const getLocaleDescription = (location: string, language: string): string => {
+    const flagEmoji = location
+      ? `<span class="flag">${getLocationFlagEmoji(location)}</span> `
+      : "";
+
     if (location && language) {
-      return `This ${location}-based talker primarily used the ${language} language.`;
+      return `${flagEmoji}This ${location}-based talker primarily used the ${language} language.`;
     }
 
     if (language) {
       return `This talker primarily used the ${language} language.`;
     }
 
-    return `A ${location}-based talker.`;
+    return `${flagEmoji}A ${location}-based talker.`;
   };
 
   const getDateDescription = (
@@ -251,9 +256,11 @@
   <TalkerStatus {talker} />
 
   <section class="hero">
-    <div>
-      <img src={heroImage} alt="" />
-    </div>
+    {#if loginScreencaps.length > 0}
+      <div class="screencap">
+        <img src={heroImage} alt="" />
+      </div>
+    {/if}
 
     <div>
       <h1>{name}</h1>
@@ -284,7 +291,7 @@
 
     {#if location || language}
       <p class="dates">
-        {getLocaleDescription(location ?? "", language ?? "")}
+        {@html getLocaleDescription(location ?? "", language ?? "")}
       </p>
     {/if}
 
@@ -454,5 +461,9 @@
     color: var(--color-dark);
     font-size: 0.85rem;
     font-weight: bold;
+  }
+
+  .screencap {
+    border: 10px solid black;
   }
 </style>

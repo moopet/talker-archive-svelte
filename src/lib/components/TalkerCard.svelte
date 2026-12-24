@@ -6,14 +6,16 @@
     isRecentlyUpdated,
   } from "$lib/database";
   import { activeTalkersStore } from "$lib/stores/activeTalkers";
+  import type { Talker } from "$lib/types";
 
-  let { talker }: { talker: any } = $props();
+  let { talker }: { talker: Talker } = $props();
 
   const defaultImage = "/placeholder.png";
-  const src =
-    (talker?.screencaps?.length ?? 0 > 0)
+  let src = $derived(
+    talker?.screencaps && talker?.screencaps.length > 0
       ? `/screencaps/${talker.screencaps[0]}`
-      : defaultImage;
+      : defaultImage,
+  );
 
   let isActive = $state(false);
 
@@ -34,32 +36,22 @@
   href={getTalkerDetailsPermalink(talker)}
   class:active={isActive}
   class:updated={isRecentlyUpdated(talker)}
+  data-sveltekit-reload
 >
-  <img {src} alt="" />
-  <span>{talker.name}</span>
+  <img {src} class={src == defaultImage ? "placeholder" : ""} alt="" />
+  <span title={talker.name}>{talker.name}</span>
 </a>
 
 <style>
   a {
     display: flex;
-    border: 1px solid var(--border-color, #333333);
-    border-radius: 4px;
-    background-color: var(--card-background-color, black);
-    color: var(--card-text-color, white);
+    width: 210px;
+    color: #aaa;
     flex-direction: column;
     text-decoration: none;
     justify-content: space-between;
     overflow: hidden;
     position: relative;
-
-    &.active {
-      border-color: green;
-
-      span {
-        background-color: green;
-        color: white;
-      }
-    }
 
     &.updated::after {
       content: "Updated";
@@ -73,21 +65,50 @@
       font-size: 0.75rem;
       font-weight: bold;
       text-transform: uppercase;
+      z-index: 1;
+    }
+
+    &.active::before {
+      content: "Online";
+      position: absolute;
+      inset-block-start: 0.5rem;
+      inset-inline-start: 0.5rem;
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      background-color: var(--status-active-pill-background-color);
+      color: var(--status-active-pill-color);
+      font-size: 0.75rem;
+      font-weight: bold;
+      text-transform: uppercase;
+      z-index: 1;
+    }
+
+    &:hover,
+    &:focus {
+      img {
+        opacity: 0.6;
+      }
     }
   }
 
   span {
-    padding-inline-start: 1rem;
-    padding-inline-end: 1rem;
-    padding-block-start: 1rem;
-    padding-block-end: 1rem;
+    padding-block: 0.5rem;
     text-overflow: ellipsis;
     white-space: nowrap;
     overflow: hidden;
   }
 
   img {
-    width: 260px;
-    height: 185px;
+    width: 210px;
+    height: 250px;
+    border-inline: 5px solid black;
+    border-block-start: 70px solid black;
+    border-block-end: 90px solid black;
+    transition: opacity 0.3s;
+    border-radius: 0.3rem;
+  }
+
+  .placeholder {
+    border: none;
   }
 </style>
