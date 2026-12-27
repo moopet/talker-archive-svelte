@@ -3571,12 +3571,16 @@
     },
     {
       "name": "Island",
-      "updatedAt": "2026-12-06",
+      "updatedAt": "2026-12-27",
       "description": "Our talker is called Island, because we feel that we are an island amid the hordes of small, unprofessional, and unpredictible talkers. Since talkers essentially reflect the residents, we want to provide a great place to hang out, chat with friends, and make new friends.",
       "ewtooAbbr": "isl",
       "codebase": "island",
       "screencaps": [
+        "login/island.mx_8000.png",
         "login/island.subnigra.com_8000.png"
+      ],
+      "textcaps": [
+        "login/island.mx_8000.txt"
       ],
       "admins": [
         "Tonhe",
@@ -3599,6 +3603,10 @@
       "resources": [
 	      {
 		      "type": "website",
+		      "url": "http://island.mx"
+	      },
+	      {
+		      "type": "website",
 		      "url": "http://island.subnigra.com"
 	      },
 	      {
@@ -3610,6 +3618,10 @@
         {
           "blocked": true,
           "hostname": "talkers.skl.com",
+          "port": 8000
+        },
+        {
+          "hostname": "island.mx",
           "port": 8000
         },
         {
