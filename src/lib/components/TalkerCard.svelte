@@ -38,7 +38,9 @@
   class:updated={isRecentlyUpdated(talker)}
   data-sveltekit-reload
 >
-  <img {src} class={src == defaultImage ? "placeholder" : ""} alt="" />
+  <div class="screencap">
+    <img {src} class={src == defaultImage ? "placeholder" : ""} alt="" />
+  </div>
   <span title={talker.name}>{talker.name}</span>
 </a>
 
@@ -85,7 +87,7 @@
 
     &:hover,
     &:focus {
-      img {
+      div {
         opacity: 0.6;
       }
     }
@@ -98,14 +100,19 @@
     overflow: hidden;
   }
 
+  .screencap {
+    display: flex;
+    background-color: black;
+    justify-content: center;
+    flex-direction: column;
+    border-radius: 0.3rem;
+    height: 250px;
+    transition: opacity 0.3s;
+  }
+
   img {
     width: 210px;
-    height: 250px;
-    border-inline: 5px solid black;
-    border-block-start: 70px solid black;
-    border-block-end: 90px solid black;
-    transition: opacity 0.3s;
-    border-radius: 0.3rem;
+    border-inline: 3px solid black;
   }
 
   .placeholder {
