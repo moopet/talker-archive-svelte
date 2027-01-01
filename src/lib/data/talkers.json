@@ -20255,8 +20255,15 @@
     },
     {
       "name": "SWiX-Chat",
+      "updatedAt": "2027-01-01",
       "location": "Switzerland",
       "language": "German",
+      "screencaps": [
+        "login/swix.ch_2001.png"
+      ],
+      "textcaps": [
+        "login/swix.ch_2001.txt"
+      ],
       "hosts": [
         {
           "hostname": "swix.ch",
