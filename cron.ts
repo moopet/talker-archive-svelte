@@ -99,9 +99,11 @@ const checkConnection = async ({ name, hostname, port }: PotentialHost) => {
           }, SOCKET_TIMEOUT);
 
       socket.on('connect', () => {
-        clearTimeout(socketTimeoutId);
-        socket.destroy();
-        resolve({ name, hostname, port, isConnectable: true });
+        socket.end('talkers.moopet.net\r', () => {
+          clearTimeout(socketTimeoutId);
+          socket.destroy();
+          resolve({ name, hostname, port, isConnectable: true });
+        });
       });
 
       socket.on('error', (err) => {
