@@ -6347,6 +6347,7 @@
     {
       "name": "Uberworld",
       "yearOpened": 1996,
+      "updatedAt": "2027-01-01",
       "location": "USA",
       "ewtooAbbr": "uber",
       "admins": [
@@ -6364,9 +6365,11 @@
       "screencaps": [
         "login/uberworld.org_2020_web.png",
         "login/uberworld.org_2020.png",
+        "login/uberworld.org_2020.2027.png",
         "maps/uberworld.map.png"
       ],
       "textcaps": [
+        "login/uberworld.org_2020.2027.txt",
         "maps/uberworld.map.txt"
       ],
       "resources": [
